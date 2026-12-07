@@ -114,46 +114,24 @@ a {color:var(--accent);font-weight:500;text-underline-offset:3px}
   overflow:hidden;
   pointer-events:none;
   background:var(--bg);
-  animation:opening-reveal 1120ms cubic-bezier(.45,0,.2,1) both;
+  animation:opening-reveal 1950ms linear both;
 }
 
 .opening-mark {
   position:relative;
-  width:clamp(170px,52vw,216px);
+  width:min(84vw,74vh,340px);
   aspect-ratio:1;
-  display:grid;
-  place-items:center;
   isolation:isolate;
 }
 
-.opening-glow {
-  position:absolute;
-  inset:-25%;
-  z-index:-1;
-  border-radius:50%;
-  background:radial-gradient(circle,#FAF3F0 15%,#FAF3F0B3 34%,transparent 68%);
-  animation:opening-glow 1120ms ease-out both;
-}
-
-.opening-tile {
-  position:relative;
-  width:68%;
-  aspect-ratio:1;
-  overflow:hidden;
-  border-radius:24%;
-  box-shadow:0 12px 38px #ad845523;
-  animation:opening-book 720ms cubic-bezier(.18,.72,.24,1) both;
-}
-
-.opening-tile img {display:block;width:100%;height:auto}
-
-.opening-tile::after {
-  content:"";
-  position:absolute;
-  inset:0;
-  background:linear-gradient(112deg,transparent 35%,#fff9 50%,transparent 65%);
-  mix-blend-mode:screen;
-  animation:opening-glint 720ms ease-out 100ms both;
+.opening-art {
+  display:block;
+  width:100%;
+  height:auto;
+  /* Feather the outer background only, leaving the book and its highlights crisp. */
+  -webkit-mask-image:radial-gradient(ellipse farthest-side,#000 88%,transparent 100%);
+  mask-image:radial-gradient(ellipse farthest-side,#000 88%,transparent 100%);
+  animation:opening-book 400ms ease-out both;
 }
 
 .opening-sparkle {
@@ -162,39 +140,38 @@ a {color:var(--accent);font-weight:500;text-underline-offset:3px}
   top:var(--y);
   width:var(--size);
   aspect-ratio:1;
-  background:radial-gradient(circle,#fffbe9 5%,var(--gold) 68%,#d1a947 100%);
-  clip-path:polygon(50% 0,58% 34%,66% 42%,100% 50%,66% 58%,58% 66%,50% 100%,42% 66%,34% 58%,0 50%,34% 42%,42% 34%);
-  animation:opening-sparkle 680ms ease-out var(--delay) both;
+  animation:opening-sparkle var(--duration) cubic-bezier(.22,.6,.35,1) var(--delay) both;
 }
 
-.opening-sparkle:nth-of-type(2) {--x:13%;--y:20%;--size:18px;--delay:110ms}
-.opening-sparkle:nth-of-type(3) {--x:82%;--y:17%;--size:25px;--delay:190ms}
-.opening-sparkle:nth-of-type(4) {--x:87%;--y:45%;--size:9px;--delay:310ms}
-.opening-sparkle:nth-of-type(5) {--x:6%;--y:57%;--size:11px;--delay:270ms}
-.opening-sparkle:nth-of-type(6) {--x:77%;--y:78%;--size:16px;--delay:220ms}
-.opening-sparkle:nth-of-type(7) {--x:26%;--y:85%;--size:8px;--delay:340ms}
+.opening-sparkle::before {
+  content:"";
+  display:block;
+  height:100%;
+  background:radial-gradient(circle,#fff 0%,#fff7db 15%,#f4d36a 41%,#c1974a 81%);
+  clip-path:polygon(50% 0,54% 26%,60% 37%,69% 43%,100% 50%,72% 54%,61% 60%,55% 71%,
+    50% 100%,45% 72%,40% 61%,28% 55%,0 50%,28% 45%,39% 39%,45% 28%);
+}
+
+.opening-sparkle:nth-of-type(1) {--x:23%;--y:20%;--size:18px;--delay:220ms;--duration:1040ms}
+.opening-sparkle:nth-of-type(2) {--x:78%;--y:25%;--size:27px;--delay:420ms;--duration:1120ms}
+.opening-sparkle:nth-of-type(3) {--x:87%;--y:35%;--size:10px;--delay:760ms;--duration:1030ms}
+.opening-sparkle:nth-of-type(4) {--x:13%;--y:39%;--size:14px;--delay:650ms;--duration:1090ms}
+.opening-sparkle:nth-of-type(5) {--x:78%;--y:82%;--size:13px;--delay:540ms;--duration:1140ms}
+.opening-sparkle:nth-of-type(6) {--x:29%;--y:83%;--size:9px;--delay:850ms;--duration:975ms}
 
 @keyframes opening-reveal {
-  0%,64% {opacity:1}
+  0%,85% {opacity:1}
   100% {opacity:0}
 }
 @keyframes opening-book {
-  0% {opacity:0;transform:translateY(7px) scale(.91)}
-  75%,100% {opacity:1;transform:translateY(0) scale(1)}
-}
-@keyframes opening-glow {
-  0% {opacity:0;transform:scale(.8)}
-  46%,72% {opacity:1;transform:scale(1)}
-  100% {opacity:0;transform:scale(1.05)}
-}
-@keyframes opening-glint {
-  0% {opacity:0;transform:translateX(-100%)}
-  40% {opacity:.85}
-  100% {opacity:0;transform:translateX(100%)}
+  from {opacity:0}
+  to {opacity:1}
 }
 @keyframes opening-sparkle {
-  0% {opacity:0;transform:translate(-50%,-35%) scale(.2) rotate(-12deg)}
-  38% {opacity:1;transform:translate(-50%,-53%) scale(1) rotate(0)}
-  100% {opacity:0;transform:translate(-50%,-90%) scale(.35) rotate(10deg)}
+  0% {opacity:0;transform:translate(-50%,-40%) scale(.3)}
+  26% {opacity:1;transform:translate(-50%,-53%) scale(1)}
+  49% {opacity:.72;transform:translate(-50%,-59%) scale(.82)}
+  66% {opacity:1;transform:translate(-50%,-64%) scale(.94)}
+  100% {opacity:0;transform:translate(-50%,-79%) scale(.32)}
 }
 @media (prefers-reduced-motion:reduce) {.opening {display:none}}

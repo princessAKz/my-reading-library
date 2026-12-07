@@ -37,14 +37,11 @@ body:has(.overlay.show){overflow:hidden;overscroll-behavior:none}
 #lookupAccessSettings{margin:12px 0;color:#666;font-size:12px}
 #lookupAccessSettings summary{cursor:pointer}
 .lookup-access-actions{margin-top:8px}
-</style><link rel="stylesheet" href="princess.css?v=16"></head>
+</style><link rel="stylesheet" href="princess.css?v=17"></head>
 <body>
 <div class="opening" id="opening" hidden aria-hidden="true">
   <div class="opening-mark">
-    <span class="opening-glow"></span>
-    <div class="opening-tile">
-      <img src="princess-icon-180.png" alt="" width="180" height="180" fetchpriority="high">
-    </div>
+    <img class="opening-art" src="princess-opening.webp" alt="" width="1254" height="1254" fetchpriority="high">
     <span class="opening-sparkle"></span>
     <span class="opening-sparkle"></span>
     <span class="opening-sparkle"></span>
@@ -411,7 +408,7 @@ document.getElementById('backupBtn').onclick=()=>{let blob=new Blob([JSON.string
     if (!visible) hideOpening();
     if (visible && !lastVisible && !reducedMotion.matches) {
       opening.hidden = false;
-      fallback = setTimeout(hideOpening, 1300);
+      fallback = setTimeout(hideOpening, 2250);
     }
     lastVisible = visible;
   }
