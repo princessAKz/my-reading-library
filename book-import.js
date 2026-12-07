@@ -194,7 +194,7 @@ function fillBookGaps(book, candidate, fields) {
   if (added && candidate.source && !book.sources.includes(candidate.source)) book.sources.push(candidate.source);
 }
 
-async function importBook(rawURL, query) {
+async function importBook(rawURL, query, onStage = () => {}) {
   const url = rawURL ? bookURL(rawURL) : null;
   if (rawURL && !url) throw Error('Įklijuok galiojančią knygos nuorodą.');
   const key = url && url.hostname.replace(/^www\./, '') + url.pathname.replace(/\/$/, '');
@@ -205,6 +205,7 @@ async function importBook(rawURL, query) {
   const title = pageBook?.title || query || titleFromBookURL(url);
   if (!isbn && !title) throw Error('Pagal šią nuorodą nepavyko atpažinti knygos. Įrašyk pavadinimą arba ISBN.');
   const book = {...pageBook, isbn, sources: pageBook?.source ? [pageBook.source] : []};
+  onStage(isbn ? 'Tikrinamas leidimas pagal ISBN keliuose kataloguose' : 'Ieškoma knygos keliuose kataloguose');
   const candidates = await catalogBooks(isbn, [title, pageBook?.author].filter(Boolean).join(' '));
   const editionFields = ['title', 'author', 'pages', 'language', 'year', 'publisher', 'genre', 'cover', 'description'];
   const exact = candidates.filter(candidate => isbn && candidate.isbns.includes(isbn));
@@ -230,6 +231,7 @@ async function importBook(rawURL, query) {
   const knownRating = verifiedGoodreads[workKey];
   book.goodreads ||= knownRating;
   if (!book.goodreads && book.goodreadsUrl && book.goodreadsUrl !== goodreadsBookURL(rawURL)) {
+    onStage('Tikrinamas kūrinio įvertinimas „Goodreads“');
     const linkedURL = new URL(book.goodreadsUrl);
     const linked = readBookPage(await bookRequest(linkedURL, 'text'), linkedURL);
     if (linked && normalizedTitle(linked.author) === normalizedTitle(book.author) &&
