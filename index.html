@@ -1,7 +1,16 @@
 <!doctype html>
-<html lang="lt">
+<html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="My Library"><title>My Reading Library</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-title" content="My Library">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F8F2ED">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Princess Library">
+<title>Princess Library</title>
+<link rel="manifest" href="manifest.webmanifest?v=13">
+<link rel="icon" href="princess-icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="princess-icon-180.png">
 <style>
 :root{--bg:#fff;--ink:#202020;--muted:#858585;--line:#ececec;--soft:#f7f7f7;--accent:#333;--gold:#b58b45;--radius:18px}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:15px}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{max-width:760px;margin:auto;padding:env(safe-area-inset-top) 18px calc(88px + env(safe-area-inset-bottom))}.top{display:flex;justify-content:space-between;align-items:center;padding:24px 0 18px}.brand{font-family:Georgia,serif;font-size:27px;letter-spacing:-1.1px}.eyebrow{font-size:9px;letter-spacing:2px;color:var(--muted);margin-top:5px}.iconbtn{border:1px solid var(--line);background:#fff;border-radius:50%;width:42px;height:42px}.stats{display:grid;grid-template-columns:repeat(3,1fr);padding:17px 0 22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.stat strong{font:27px Georgia,serif;display:block}.stat span{font-size:11px;color:var(--muted)}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:26px 0 14px}.sectionhead h2{font:22px Georgia,serif;margin:0}.primary{background:#242424;color:#fff;border:0;border-radius:30px;padding:12px 17px;font-size:13px}.secondary{background:#fff;border:1px solid var(--line);border-radius:30px;padding:10px 14px;font-size:13px}.search{width:100%;border:1px solid var(--line);border-radius:13px;padding:13px 15px;outline:none;background:#fff}.filters{display:flex;gap:7px;overflow:auto;padding:13px 0 5px;scrollbar-width:none}.chip{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:30px;padding:8px 13px;font-size:12px;color:#666}.chip.active{background:#242424;color:#fff;border-color:#242424}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 13px;margin-top:18px}.book{min-width:0;cursor:pointer}.cover{width:100%;aspect-ratio:2/3;background:#f1f1f1;border-radius:7px;overflow:hidden;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 12px #0000000c}.cover img{width:100%;height:100%;object-fit:cover}.placeholder{font:13px Georgia,serif;color:#999;text-align:center;padding:10px}.booktitle{font-size:13px;font-weight:600;line-height:1.35;margin-top:9px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.bookauthor{font-size:11px;color:var(--muted);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rating{font-size:11px;margin-top:6px;color:#8b6a36}.empty{text-align:center;padding:55px 15px;color:var(--muted)}.empty b{display:block;color:#333;font:22px Georgia,serif;margin-bottom:8px}.bottom{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center;z-index:5}.nav{display:flex;justify-content:space-around;max-width:760px;width:100%}.nav button{background:none;border:0;color:#888;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:65px}.nav button.active{color:#222}.nav .ico{font-size:19px}.overlay{position:fixed;inset:0;background:#0006;z-index:10;display:none;align-items:flex-end;justify-content:center}.overlay.show{display:flex}.sheet{background:#fff;width:100%;max-width:760px;max-height:94dvh;overflow:auto;border-radius:23px 23px 0 0;padding:20px 19px calc(25px + env(safe-area-inset-bottom))}.sheettop{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.sheettop h2{font:23px Georgia,serif;margin:0}.close{border:0;background:#f4f4f4;border-radius:50%;width:35px;height:35px}.field{margin:13px 0}.field label{display:block;font-size:11px;color:#666;margin-bottom:7px}.field input,.field select,.field textarea{width:100%;border:1px solid #e8e8e8;border-radius:11px;padding:12px;background:#fff;outline:none}.field textarea{min-height:90px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hint{font-size:11px;color:#888;line-height:1.5;margin-top:7px}.formactions{display:flex;gap:9px;margin-top:20px}.formactions button{flex:1}.coverpreview{display:flex;gap:13px;align-items:center;margin:13px 0}.coverpreview img{width:64px;height:94px;object-fit:cover;border-radius:5px;background:#f3f3f3}.stars{display:flex;gap:5px}.stars button{border:0;background:none;font-size:24px;color:#ccc;padding:0}.stars button.on{color:var(--gold)}.detailcover{width:110px;aspect-ratio:2/3;object-fit:cover;border-radius:7px}.detailtop{display:flex;gap:16px}.detailtitle{font:24px Georgia,serif;margin:3px 0 7px}.tag{display:inline-block;background:#f4f4f4;border-radius:20px;padding:6px 9px;font-size:10px;margin:4px 3px 0 0}.detailmeta{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:22px 0;padding:17px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.detailmeta span{display:block;font-size:10px;color:#888;margin-bottom:5px}.detailmeta b{font-size:13px}.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#222;color:white;padding:11px 16px;border-radius:30px;font-size:12px;z-index:30;display:none;white-space:nowrap}.statpage{display:none}.statbox{padding:18px 0;border-bottom:1px solid var(--line)}.statbox strong{font:30px Georgia,serif}.statbox span{display:block;color:#888;font-size:12px;margin-top:5px}.source{font-size:10px;color:#888;margin-top:5px}
 @media(min-width:600px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 18px}.overlay{align-items:center}.sheet{border-radius:22px;max-height:88dvh}.app{padding-left:28px;padding-right:28px}}
@@ -28,21 +37,50 @@ body:has(.overlay.show){overflow:hidden;overscroll-behavior:none}
 #lookupAccessSettings{margin:12px 0;color:#666;font-size:12px}
 #lookupAccessSettings summary{cursor:pointer}
 .lookup-access-actions{margin-top:8px}
-</style></head>
+</style><link rel="stylesheet" href="princess.css"></head>
 <body><main class="app">
-<header class="top"><div><div class="brand">my reading library.</div><div class="eyebrow">YOUR PERSONAL BOOK COLLECTION</div></div><div style="display:flex;gap:7px"><button class="iconbtn" id="importBtn" aria-label="Importuoti atsarginę kopiją">＋</button><button class="iconbtn" id="backupBtn" aria-label="Eksportuoti">↥</button></div><input id="importFile" type="file" accept="application/json" hidden></header>
-<section class="stats"><div class="stat"><strong id="countAll">0</strong><span>Knygos</span></div><div class="stat"><strong id="countRead">0</strong><span>Perskaityta</span></div><div class="stat"><strong id="countPages">0</strong><span>Puslapiai</span></div></section>
-<section id="libraryPage"><div class="sectionhead"><h2>Mano biblioteka</h2><button class="primary" id="addBtn">＋ Pridėti knygą</button></div><input class="search" id="search" placeholder="Ieškoti knygos ar autoriaus…"><div class="filters" id="filters"><button class="chip active" data-filter="Visos">Visos</button><button class="chip" data-filter="Skaitau">Skaitau</button><button class="chip" data-filter="Perskaityta">Perskaityta</button><button class="chip" data-filter="Noriu skaityti">Noriu skaityti</button></div><div id="bookGrid" class="grid"></div><div id="empty" class="empty" hidden><b>Tavo biblioteka dar tuščia</b>Pridėk pirmąją knygą ir pradėk kaupti savo skaitymo istoriją.</div></section>
-<section id="statsPage" class="statpage"><div class="sectionhead"><h2>Skaitymo statistika</h2></div><div class="statbox"><strong id="sRead">0</strong><span>Perskaitytos knygos</span></div><div class="statbox"><strong id="sPages">0</strong><span>Perskaitytų knygų puslapiai</span></div><div class="statbox"><strong id="sAvg">–</strong><span>Tavo vidutinis įvertinimas</span></div><div class="statbox"><strong id="sGenres">–</strong><span>Dažniausias žanras</span></div></section>
-</main><nav class="bottom"><div class="nav"><button class="active" data-page="library"><span class="ico">▤</span>Biblioteka</button><button data-page="stats"><span class="ico">▥</span>Statistika</button></div></nav>
-<div class="overlay" id="editor"><div class="sheet"><div class="sheettop"><h2 id="editorTitle">Pridėti knygą</h2><button class="close" data-close="editor">×</button></div><form id="bookForm"><input type="hidden" id="bookId"><div class="field"><label>Knygos nuoroda</label><input id="bookUrl" type="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Įklijuok knygos puslapio nuorodą"><div class="hint">Įvedus nuorodą paieška prasideda automatiškai.</div></div><button type="button" class="secondary" id="lookupBtn" style="width:100%">✧ Automatiškai rasti knygos informaciją</button><div class="field"><label>Arba ieškoti pagal pavadinimą / ISBN</label><div class="row"><input id="manualSearch" placeholder="Knygos pavadinimas arba ISBN"><button type="button" class="secondary" id="searchBtn">Ieškoti</button></div></div><div id="lookupProgress" class="lookup-progress" hidden><span class="lookup-spinner" aria-hidden="true"></span><div><strong>Ieškoma knygos</strong><small id="lookupStage"></small></div></div><details id="lookupAccessSettings"><summary id="lookupAccessSummary">Išplėstinės paieškos prieiga</summary><div class="lookup-access-actions"><button type="button" class="secondary" id="lookupAccessBtn">Įvesti prieigos kodą</button> <button type="button" class="secondary" id="lookupAccessCheck" hidden>Patikrinti prieigą</button></div><div id="lookupAccessStatus" class="hint" role="status"></div></details><div id="lookupStatus" class="hint" role="status"></div><div id="lookupChoices" class="lookup-choices" hidden></div><div class="coverpreview" id="coverPreview" hidden><img id="previewImg" alt="Knygos viršelis"><div><b id="previewTitle"></b><div class="hint" id="previewSub"></div></div></div>
-<div class="field"><label>Pavadinimas *</label><input id="title" required></div><div class="field"><label>Autorius</label><input id="author"></div><div class="row"><div class="field"><label>Puslapių skaičius</label><input id="pages" type="number" min="0"></div><div class="field"><label>Kalba</label><input id="language" placeholder="Lietuvių / English"></div></div><div class="row"><div class="field"><label>Leidimo metai</label><input id="year" type="number" min="0"></div><div class="field"><label>Leidykla</label><input id="publisher"></div></div><div class="field"><label>Žanrai (gali pasirinkti kelis)</label><select id="genres" multiple size="5"><option>Romantika</option><option>Psichologinis trileris</option><option>Detektyvas</option><option>Psichologinė literatūra</option><option>Fantastika</option><option>Mokslinė fantastika</option><option>Drama</option><option>Siaubo literatūra</option><option>Šiuolaikinė grožinė literatūra</option><option>Istorinė literatūra</option><option>Jaunimo literatūra</option><option>Biografija</option><option>Savęs tobulinimas</option><option>Populiarioji mokslinė literatūra</option><option>Kita</option></select><div class="hint">Pasirink kelis žanrus laikydama nuspaudusi Ctrl (kompiuteryje) arba pasirinkdama sąraše.</div></div><div class="row"><div class="field"><label>Skaitymo statusas</label><select id="status"><option>Perskaityta</option><option>Skaitau</option><option>Noriu skaityti</option></select></div><div class="field"><label>Mano įvertinimas</label><select id="myRating"><option value="">Dar neįvertinta</option><option value="1">1 / 5</option><option value="2">2 / 5</option><option value="3">3 / 5</option><option value="4">4 / 5</option><option value="5">5 / 5</option></select></div></div><div class="row"><div class="field"><label>Skaitymo pradžia</label><input id="startDate" type="date"></div><div class="field"><label>Skaitymo pabaiga</label><input id="endDate" type="date"></div></div><div class="row"><div class="field"><label>Goodreads įvertinimas</label><input id="grRating" placeholder="Pvz. 4.21" inputmode="decimal"></div><div class="field"><label>Įvertinimų skaičius</label><input id="grCount" placeholder="Pvz. 125 000" inputmode="numeric"></div></div><div class="hint">Rodomas originalaus kūrinio „Goodreads“ reitingas, kai randamas patikimas atitikmuo.</div><div class="field"><label>Mano atsiliepimas / pastabos</label><textarea id="notes" placeholder="Ką manei apie knygą? Kas patiko, nepatiko, ką norėtum prisiminti?"></textarea></div><div class="field"><label>Viršelio nuotraukos URL (jei reikia)</label><input id="cover" type="url" placeholder="https://…"></div><div class="field"><label>Arba įkelk viršelio nuotrauką</label><input id="coverFile" type="file" accept="image/*"><div class="hint">Nuotrauka bus saugoma tavo įrenginyje kartu su knygos įrašu.</div></div><div class="formactions"><button type="button" class="secondary" data-close="editor">Atšaukti</button><button class="primary" type="submit">Išsaugoti knygą</button></div></form></div></div>
-<div class="overlay" id="details"><div class="sheet"><div class="sheettop"><h2>Knygos informacija</h2><button class="close" data-close="details">×</button></div><div id="detailContent"></div><div class="formactions"><button class="secondary" id="deleteBook">Ištrinti</button><button class="primary" id="editBook">Redaguoti</button></div></div></div><div class="toast" id="toast"></div>
-<script src="book-import.js?v=12"></script>
+<header class="top"><div><h1 class="brand" style="margin:0">Princess Library</h1></div><div style="display:flex;gap:7px"><button class="iconbtn" id="importBtn" aria-label="Import backup">＋</button><button class="iconbtn" id="backupBtn" aria-label="Export backup">↥</button></div><input id="importFile" type="file" accept="application/json" hidden></header>
+<section class="stats"><div class="stat"><strong id="countAll">0</strong><span>Books</span></div><div class="stat"><strong id="countRead">0</strong><span>Read</span></div><div class="stat"><strong id="countPages">0</strong><span>Pages</span></div></section>
+<section id="libraryPage"><div class="sectionhead"><h2>My library</h2><button class="primary" id="addBtn">+ Add book</button></div><input class="search" id="search" placeholder="Search by title or author…"><div class="filters" id="filters"><button class="chip active" data-filter="Visos">All</button><button class="chip" data-filter="Skaitau">Reading</button><button class="chip" data-filter="Perskaityta">Read</button><button class="chip" data-filter="Noriu skaityti">Want to read</button></div><div id="bookGrid" class="grid"></div><div id="empty" class="empty" hidden><b>Your library is empty</b>Add your first book to start your library.</div></section>
+<section id="statsPage" class="statpage"><div class="sectionhead"><h2>Reading statistics</h2></div><div class="statbox"><strong id="sRead">0</strong><span>Books read</span></div><div class="statbox"><strong id="sPages">0</strong><span>Pages read</span></div><div class="statbox"><strong id="sAvg">–</strong><span>Your average rating</span></div><div class="statbox"><strong id="sGenres">–</strong><span>Most-read genre</span></div></section>
+</main><nav class="bottom"><div class="nav"><button class="active" data-page="library"><span class="ico">▤</span>Library</button><button data-page="stats"><span class="ico">▥</span>Statistics</button></div></nav>
+<div class="overlay" id="editor"><div class="sheet"><div class="sheettop"><h2 id="editorTitle">Add book</h2><button class="close" data-close="editor" aria-label="Close">×</button></div><form id="bookForm"><input type="hidden" id="bookId"><div class="field"><label for="bookUrl">Book link</label><input id="bookUrl" type="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste a book link"><div class="hint">Search starts automatically when you enter a link.</div></div><button type="button" class="secondary" id="lookupBtn" style="width:100%">Find book details</button><div class="field"><label for="manualSearch">Or search by title or ISBN</label><div class="row"><input id="manualSearch" placeholder="Book title or ISBN"><button type="button" class="secondary" id="searchBtn">Search</button></div></div><div id="lookupProgress" class="lookup-progress" hidden><span class="lookup-spinner" aria-hidden="true"></span><div><strong>Looking for the book</strong><small id="lookupStage"></small></div></div><details id="lookupAccessSettings"><summary id="lookupAccessSummary">Advanced search access</summary><div class="lookup-access-actions"><button type="button" class="secondary" id="lookupAccessBtn">Enter access code</button> <button type="button" class="secondary" id="lookupAccessCheck" hidden>Check access</button></div><div id="lookupAccessStatus" class="hint" role="status"></div></details><div id="lookupStatus" class="hint" role="status"></div><div id="lookupChoices" class="lookup-choices" hidden></div><div class="coverpreview" id="coverPreview" hidden><img id="previewImg" alt="Book cover"><div><b id="previewTitle"></b><div class="hint" id="previewSub"></div></div></div>
+<div class="field"><label for="title">Title *</label><input id="title" required></div><div class="field"><label for="author">Author</label><input id="author"></div><div class="row"><div class="field"><label for="pages">Page count</label><input id="pages" type="number" min="0"></div><div class="field"><label for="language">Language</label><input id="language" placeholder="English / Lithuanian"></div></div><div class="row"><div class="field"><label for="year">Publication year</label><input id="year" type="number" min="0"></div><div class="field"><label for="publisher">Publisher</label><input id="publisher"></div></div><div class="field"><label for="genres">Genres</label><select id="genres" multiple size="5"><option value="Romantika">Romance</option><option value="Psichologinis trileris">Psychological thriller</option><option value="Detektyvas">Mystery</option><option value="Psichologinė literatūra">Psychological fiction</option><option value="Fantastika">Fantasy</option><option value="Mokslinė fantastika">Science fiction</option><option value="Drama">Drama</option><option value="Siaubo literatūra">Horror</option><option value="Šiuolaikinė grožinė literatūra">Contemporary fiction</option><option value="Istorinė literatūra">Historical fiction</option><option value="Jaunimo literatūra">Young adult</option><option value="Biografija">Biography</option><option value="Savęs tobulinimas">Self-help</option><option value="Populiarioji mokslinė literatūra">Popular science</option><option value="Kita">Other</option></select><div class="hint">You can select more than one genre.</div></div><div class="row"><div class="field"><label for="status">Reading status</label><select id="status"><option value="Perskaityta">Read</option><option value="Skaitau">Reading</option><option value="Noriu skaityti">Want to read</option></select></div></div><fieldset class="rating-field"><legend>My rating</legend><input type="hidden" id="myRating"><div class="star-picker" id="starPicker"><input type="radio" name="personal-rating" id="star-1" value="1" aria-label="1 star"><label for="star-1" aria-hidden="true">☆</label><input type="radio" name="personal-rating" id="star-2" value="2" aria-label="2 stars"><label for="star-2" aria-hidden="true">☆</label><input type="radio" name="personal-rating" id="star-3" value="3" aria-label="3 stars"><label for="star-3" aria-hidden="true">☆</label><input type="radio" name="personal-rating" id="star-4" value="4" aria-label="4 stars"><label for="star-4" aria-hidden="true">☆</label><input type="radio" name="personal-rating" id="star-5" value="5" aria-label="5 stars"><label for="star-5" aria-hidden="true">☆</label></div><span class="rating-choice" id="ratingChoice" aria-live="polite">Not rated</span> <button type="button" class="rating-clear" id="clearRating" hidden>Clear rating</button></fieldset><div class="row"><div class="field"><label for="startDate">Started reading</label><input id="startDate" type="date"></div><div class="field"><label for="endDate">Finished reading</label><input id="endDate" type="date"></div></div><div class="row"><div class="field"><label for="grRating">Goodreads rating</label><input id="grRating" placeholder="e.g. 4.21" inputmode="decimal"></div><div class="field"><label for="grCount">Number of ratings</label><input id="grCount" placeholder="e.g. 125,000" inputmode="numeric"></div></div><div class="hint">Shows the Goodreads rating for the original work when a match is verified.</div><div class="field"><label for="notes">My review or notes</label><textarea id="notes" placeholder="What would you like to remember about this book?"></textarea></div><div class="field"><label for="cover">Cover image URL (optional)</label><input id="cover" type="url" placeholder="https://…"></div><div class="field"><label for="coverFile">Or upload a cover image</label><input id="coverFile" type="file" accept="image/*"><div class="hint">The image is saved on this device with the book.</div></div><div class="formactions"><button type="button" class="secondary" data-close="editor">Cancel</button><button class="primary" type="submit">Save book</button></div></form></div></div>
+<div class="overlay" id="details"><div class="sheet"><div class="sheettop"><h2>Book details</h2><button class="close" data-close="details" aria-label="Close">×</button></div><div id="detailContent"></div><div class="formactions"><button class="secondary" id="deleteBook">Delete</button><button class="primary" id="editBook">Edit</button></div></div></div><div class="toast" id="toast"></div>
+<script src="book-import.js?v=13"></script>
 <script>
+const genreNames = {"Romantika": "Romance", "Psichologinis trileris": "Psychological thriller", "Detektyvas": "Mystery", "Psichologinė literatūra": "Psychological fiction", "Fantastika": "Fantasy", "Mokslinė fantastika": "Science fiction", "Drama": "Drama", "Siaubo literatūra": "Horror", "Šiuolaikinė grožinė literatūra": "Contemporary fiction", "Istorinė literatūra": "Historical fiction", "Jaunimo literatūra": "Young adult", "Biografija": "Biography", "Savęs tobulinimas": "Self-help", "Populiarioji mokslinė literatūra": "Popular science", "Kita": "Other"};
+const statusNames = {"Perskaityta": "Read", "Skaitau": "Reading", "Noriu skaityti": "Want to read", "Visos": "All"};
+const genreName = value => genreNames[value] || value;
+const statusName = value => statusNames[value] || value;
+const ratingNumber = value => Number.isInteger(Number(value)) && Number(value) >= 1 && Number(value) <= 5 ? Number(value) : 0;
+function ratingStars(value, empty = 'Not rated') {
+  const rating = ratingNumber(value);
+  return rating ? `<span class="rating-stars" role="img" aria-label="${rating} out of 5 stars">${'★'.repeat(rating) + '☆'.repeat(5 - rating)}</span>` : empty;
+}
 const KEY='myReadingLibrary.v1';let books=load(),activeFilter='Visos',selectedId=null,lookupData=null;function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{return []}}function save(){localStorage.setItem(KEY,JSON.stringify(books));render()}function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function toast(s){let t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}function coverHTML(b){return b.cover?`<img loading="lazy" src="${esc(b.cover)}" alt="${esc(b.title)}" onerror="this.remove();this.parentNode.innerHTML='<div class=placeholder>BOOK<br> COVER</div>'">`:`<div class="placeholder">${esc(b.title||'BOOK')}</div>`}
-function render(){document.getElementById('countAll').textContent=books.length;document.getElementById('countRead').textContent=books.filter(b=>b.status==='Perskaityta').length;document.getElementById('countPages').textContent=books.filter(b=>b.status==='Perskaityta').reduce((a,b)=>a+(+b.pages||0),0).toLocaleString('lt-LT');let q=document.getElementById('search').value.toLowerCase();let shown=books.filter(b=>(activeFilter==='Visos'||b.status===activeFilter)&&(`${b.title} ${b.author}`).toLowerCase().includes(q));let grid=document.getElementById('bookGrid');grid.innerHTML=shown.map(b=>`<article class="book" data-id="${b.id}"><div class="cover">${coverHTML(b)}</div><div class="booktitle">${esc(b.title)}</div><div class="bookauthor">${esc(b.author||'')}</div><div class="rating">${b.myRating?('★'.repeat(+b.myRating)+'☆'.repeat(5-(+b.myRating))):'—'} ${b.grRating?`· ${esc(b.grRating)} Goodreads`:''}</div></article>`).join('');document.getElementById('empty').hidden=shown.length>0;document.querySelectorAll('.book').forEach(el=>el.addEventListener('click',()=>showDetails(el.dataset.id)));let read=books.filter(b=>b.status==='Perskaityta'),rated=read.filter(b=>b.myRating);document.getElementById('sRead').textContent=read.length;document.getElementById('sPages').textContent=read.reduce((a,b)=>a+(+b.pages||0),0).toLocaleString('lt-LT');document.getElementById('sAvg').textContent=rated.length?(rated.reduce((a,b)=>a+(+b.myRating),0)/rated.length).toFixed(1)+'/5':'–';let gs={};read.forEach(b=>(b.genres||[]).forEach(g=>gs[g]=(gs[g]||0)+1));document.getElementById('sGenres').textContent=Object.entries(gs).sort((a,b)=>b[1]-a[1])[0]?.[0]||'–'}
-function open(id){document.getElementById(id).classList.add('show')}function close(id){if(id==='editor') resetLookup();document.getElementById(id).classList.remove('show')}document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>close(b.dataset.close));document.getElementById('addBtn').onclick=()=>openEditor();function val(id){return document.getElementById(id).value}function set(id,v){document.getElementById(id).value=v??''}function openEditor(b=null){resetLookup();renderLookupAccess();document.getElementById('bookForm').reset();lookupData=null;importedURL='';document.getElementById('coverPreview').hidden=true;document.getElementById('lookupStatus').textContent='';document.getElementById('editorTitle').textContent=b?'Redaguoti knygą':'Pridėti knygą';set('bookId',b?.id||'');['bookUrl','title','author','pages','language','year','publisher','status','myRating','startDate','endDate','grRating','grCount','notes','cover'].forEach(id=>set(id,b?.[({bookUrl:'url',myRating:'myRating',startDate:'startDate',endDate:'endDate',grRating:'grRating',grCount:'grCount'}[id]||id)]||''));if(!b){set('status','Noriu skaityti');set('startDate',new Date().toISOString().slice(0,10))}let sel=document.getElementById('genres');[...sel.options].forEach(o=>o.selected=!!b?.genres?.includes(o.value));open('editor')}
+function render(){document.getElementById('countAll').textContent=books.length;document.getElementById('countRead').textContent=books.filter(b=>b.status==='Perskaityta').length;document.getElementById('countPages').textContent=books.filter(b=>b.status==='Perskaityta').reduce((a,b)=>a+(+b.pages||0),0).toLocaleString('en-US');let q=document.getElementById('search').value.toLowerCase();let shown=books.filter(b=>(activeFilter==='Visos'||b.status===activeFilter)&&(`${b.title} ${b.author}`).toLowerCase().includes(q));let grid=document.getElementById('bookGrid');grid.innerHTML=shown.map(b=>`<article class="book" data-id="${esc(b.id)}"><div class="cover">${coverHTML(b)}</div><div class="booktitle">${esc(b.title)}</div><div class="bookauthor">${esc(b.author||'')}</div><div class="rating">${ratingStars(b.myRating, '—')} ${b.grRating?`· ${esc(b.grRating)} Goodreads`:''}</div></article>`).join('');document.getElementById('empty').hidden=shown.length>0;document.querySelectorAll('.book').forEach(el=>el.addEventListener('click',()=>showDetails(el.dataset.id)));let read=books.filter(b=>b.status==='Perskaityta'),rated=read.filter(b=>ratingNumber(b.myRating));document.getElementById('sRead').textContent=read.length;document.getElementById('sPages').textContent=read.reduce((a,b)=>a+(+b.pages||0),0).toLocaleString('en-US');document.getElementById('sAvg').textContent=rated.length?(rated.reduce((a,b)=>a+ratingNumber(b.myRating),0)/rated.length).toFixed(1)+'/5':'–';let gs={};read.forEach(b=>(b.genres||[]).forEach(g=>gs[g]=(gs[g]||0)+1));document.getElementById('sGenres').textContent=genreName(Object.entries(gs).sort((a,b)=>b[1]-a[1])[0]?.[0])||'–'}
+function open(id){document.getElementById(id).classList.add('show')}function close(id){if(id==='editor') resetLookup();document.getElementById(id).classList.remove('show')}document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>close(b.dataset.close));document.getElementById('addBtn').onclick=()=>openEditor();function val(id){return document.getElementById(id).value}function set(id,v){document.getElementById(id).value=v??''}function openEditor(b=null){resetLookup();renderLookupAccess();document.getElementById('bookForm').reset();lookupData=null;importedURL='';document.getElementById('coverPreview').hidden=true;document.getElementById('lookupStatus').textContent='';document.getElementById('editorTitle').textContent=b?'Edit book':'Add book';set('bookId',b?.id||'');['bookUrl','title','author','pages','language','year','publisher','status','myRating','startDate','endDate','grRating','grCount','notes','cover'].forEach(id=>set(id,b?.[({bookUrl:'url',myRating:'myRating',startDate:'startDate',endDate:'endDate',grRating:'grRating',grCount:'grCount'}[id]||id)]||''));if(!b){set('status','Noriu skaityti');set('startDate',new Date().toISOString().slice(0,10))}set('language',bookLanguage(val('language')));setPersonalRating(b?.myRating);let sel=document.getElementById('genres');[...sel.options].forEach(o=>o.selected=!!b?.genres?.includes(o.value));open('editor')}
+const starPicker = document.getElementById('starPicker');
+const ratingChoice = document.getElementById('ratingChoice');
+const clearRating = document.getElementById('clearRating');
+function setPersonalRating(value) {
+  const rating = ratingNumber(value);
+  set('myRating', rating ? String(rating) : '');
+  for (const radio of starPicker.querySelectorAll('input')) {
+    const filled = Number(radio.value) <= rating;
+    radio.checked = Number(radio.value) === rating;
+    radio.nextElementSibling.textContent = filled ? '★' : '☆';
+    radio.nextElementSibling.toggleAttribute('data-filled', filled);
+  }
+  ratingChoice.textContent = rating ? rating + ' / 5' : 'Not rated';
+  clearRating.hidden = !rating;
+}
+starPicker.addEventListener('change', event => setPersonalRating(event.target.value));
+clearRating.addEventListener('click', () => {
+  setPersonalRating('');
+  starPicker.querySelector('input').focus();
+});
 const genrePatterns = [
   ['Psichologinis trileris', /thriller|triler|psychological suspense/i],
   ['Detektyvas', /detective|mystery|crime|detektyv/i],
@@ -99,7 +137,7 @@ async function lookup(fromURL) {
   const status = document.getElementById('lookupStatus');
   clearTimeout(lookupTimer);
   if (!url && !query) {
-    status.textContent = fromURL ? 'Įklijuok knygos nuorodą.' : 'Įrašyk knygos pavadinimą arba ISBN.';
+    status.textContent = fromURL ? 'Paste a book link.' : 'Enter a book title or ISBN.';
     return;
   }
   const key = fromURL ? url : 'search:' + query;
@@ -113,18 +151,18 @@ async function lookup(fromURL) {
     if (lookupStage.textContent !== message) lookupStage.textContent = message;
     lookupProgress.hidden = false;
   };
-  showStage(fromURL ? 'Tikrinamas nuorodos puslapis' : 'Paieška knygų kataloguose');
+  showStage(fromURL ? 'Checking the linked page' : 'Searching book catalogs');
   try {
     const book = await importBook(url, query, showStage);
     if (sequence !== lookupSequence || !document.getElementById('editor').classList.contains('show')) return;
     if (fromURL && url !== val('bookUrl').trim() || !fromURL && query !== val('manualSearch').trim()) {
-      status.textContent = 'Paieškos tekstas pasikeitė. Paleisk paiešką dar kartą.';
+      status.textContent = 'Your search changed. Try again.';
       return;
     }
     if (book.options) {
       status.textContent = book.alternateSource
-        ? 'Pateikto puslapio perskaityti nepavyko. Radome leidimą kitame knygyne. Patikrink ir pasirink.'
-        : 'Pasirink knygą pagal pavadinimą, autorių ir leidimą.';
+        ? 'The linked page was unavailable. Check the edition found at another bookstore.'
+        : 'Choose the matching title, author, and edition.';
       lookupChoices.hidden = false;
       for (const option of book.options) {
         const button = document.createElement('button');
@@ -186,11 +224,11 @@ function applyImportedBook(book, status) {
     document.getElementById('previewTitle').textContent = book.title;
     document.getElementById('previewSub').textContent = book.author || '';
   }
-  const missing = [['author','autorius'],['pages','puslapių skaičius'],['language','kalba'],
-    ['year','leidimo metai'],['publisher','leidykla'],['cover','viršelis'],['genres','žanras'],['grRating','Goodreads reitingas']]
+  const missing = [['author','author'],['pages','page count'],['language','language'],
+    ['year','publication year'],['publisher','publisher'],['cover','cover'],['genres','genre'],['grRating','Goodreads rating']]
     .filter(([id]) => !val(id)).map(([,label]) => label);
-  status.textContent = 'Rasta: ' + book.sources.join(', ') + '.' +
-    (missing.length ? ' Trūksta duomenų: ' + missing.join(', ') + '.' : '');
+  status.textContent = 'Sources: ' + book.sources.join(', ') + '.' +
+    (missing.length ? ' Missing: ' + missing.join(', ') + '.' : '');
 }
 const accessStatus = document.getElementById('lookupAccessStatus');
 const accessSummary = document.getElementById('lookupAccessSummary');
@@ -199,8 +237,8 @@ const accessCheckButton = document.getElementById('lookupAccessCheck');
 
 function renderLookupAccess() {
   const saved = Boolean(typeof lookupAccess === 'function' && lookupAccess());
-  accessSummary.textContent = saved ? 'Išplėstinė paieška · kodas išsaugotas' : 'Išplėstinės paieškos prieiga';
-  accessButton.textContent = saved ? 'Keisti prieigos kodą' : 'Įvesti prieigos kodą';
+  accessSummary.textContent = saved ? 'Advanced search · access code saved' : 'Advanced search access';
+  accessButton.textContent = saved ? 'Change access code' : 'Enter access code';
   accessCheckButton.hidden = !saved;
 }
 
@@ -211,10 +249,10 @@ let accessCheckSequence = 0;
 async function checkLookupAccess(code) {
   const sequence = ++accessCheckSequence;
   if (!code) {
-    accessStatus.textContent = 'Išplėstinei paieškai įvesk prieigos kodą.';
+    accessStatus.textContent = 'Enter your access code to enable advanced search.';
     return null;
   }
-  accessStatus.textContent = 'Tikrinama prieiga…';
+  accessStatus.textContent = 'Checking access…';
   let status = 'unreachable';
   let diagnostic = '';
   try {
@@ -228,24 +266,24 @@ async function checkLookupAccess(code) {
   } catch {}
   if (sequence !== accessCheckSequence) return null;
   const messages = {
-    ready:'Prieiga aktyvi. „Scavio“ patvirtino raktą.',
-    invalid_code:'Serveris kodo nepriėmė. Įvesk tą pačią LIBRARY_IMPORT_ACCESS reikšmę, kuri įrašyta serverio nustatymuose.',
-    provider_not_configured:'Serverio nustatymuose trūksta „Scavio“ rakto.',
-    provider_rejected_key:'Prieigos kodas teisingas, bet „Scavio“ atmetė API raktą.',
-    provider_no_credits:'Prieiga veikia, bet „Scavio“ paskyroje nebėra kreditų.',
-    provider_unavailable:'Prieigos kodas teisingas, bet „Scavio“ šiuo metu neatsako.',
-    unreachable:'Nepavyko pasiekti prieigos tikrinimo. Pabandyk vėliau.'
+    ready:'Access is active. Scavio accepted the API key.',
+    invalid_code:'The server rejected the code. Enter the LIBRARY_IMPORT_ACCESS value from your server settings.',
+    provider_not_configured:'The Scavio API key is missing from your server settings.',
+    provider_rejected_key:'The access code is correct, but Scavio rejected the API key.',
+    provider_no_credits:'Access is active, but the Scavio account has no credits left.',
+    provider_unavailable:'The access code is correct, but Scavio is not responding.',
+    unreachable:'Could not check access. Try again later.'
   };
   accessStatus.textContent = (messages[status] || messages.unreachable) + diagnostic;
   return status;
 }
 accessCheckButton.onclick = () => checkLookupAccess(lookupAccess());
 accessButton.onclick = async () => {
-  const code = window.prompt('Įvesk programėlės prieigos kodą. API raktai saugomi serveryje. Palik tuščią, jei nori atjungti prieigą.');
+  const code = window.prompt('Enter your app access code. Leave it blank to disconnect.');
   if (code === null) return;
   const value = code.trim();
   if (value && value.length < 24) {
-    toast('Prieigos kodas turi bent 24 simbolius');
+    toast('The access code must be at least 24 characters.');
     return;
   }
   try {
@@ -253,7 +291,7 @@ accessButton.onclick = async () => {
       localStorage.removeItem(lookupAccessKey);
       renderLookupAccess();
       ++accessCheckSequence;
-      accessStatus.textContent = 'Išplėstinė paieška atjungta.';
+      accessStatus.textContent = 'Advanced search disconnected.';
       return;
     }
     const status = await checkLookupAccess(value);
@@ -262,7 +300,7 @@ accessButton.onclick = async () => {
       renderLookupAccess();
     }
   } catch {
-    toast('Nepavyko išsaugoti prieigos kodo');
+    toast('Could not save the access code.');
   }
 };
 document.getElementById('lookupBtn').onclick = () => lookup(true);
@@ -274,7 +312,7 @@ bookUrlInput.addEventListener('input', () => {
   resetLookup();
   document.getElementById('lookupStatus').textContent = '';
   if (typeof cleanBookURL !== 'function') {
-    document.getElementById('lookupStatus').textContent = 'Importo failo įkelti nepavyko. Atnaujink programėlės langą.';
+    document.getElementById('lookupStatus').textContent = 'Search could not load. Refresh the app.';
     return;
   }
   const url = cleanBookURL(bookUrlInput.value.trim());
@@ -283,16 +321,16 @@ bookUrlInput.addEventListener('input', () => {
   lookupTimer = setTimeout(() => lookup(true), 500);
 });
 document.getElementById('searchBtn').onclick = () => lookup(false);
-document.getElementById('coverFile').onchange=e=>{let f=e.target.files?.[0];if(!f)return;if(f.size>1800000){toast('Viršelio nuotrauka per didelė (maks. 1.8 MB)');e.target.value='';return}let r=new FileReader();r.onload=()=>{set('cover',r.result);document.getElementById('previewImg').src=r.result;document.getElementById('previewTitle').textContent=val('title')||'Įkeltas viršelis';document.getElementById('previewSub').textContent='Tavo įkelta nuotrauka';document.getElementById('coverPreview').hidden=false};r.readAsDataURL(f)};
+document.getElementById('coverFile').onchange=e=>{let f=e.target.files?.[0];if(!f)return;if(f.size>1800000){toast('The cover image is too large (maximum 1.8 MB).');e.target.value='';return}let r=new FileReader();r.onload=()=>{set('cover',r.result);document.getElementById('previewImg').src=r.result;document.getElementById('previewTitle').textContent=val('title')||'Uploaded cover';document.getElementById('previewSub').textContent='Uploaded image';document.getElementById('coverPreview').hidden=false};r.readAsDataURL(f)};
 document.getElementById('bookForm').onsubmit = event => {
   event.preventDefault();
   if (!lookupProgress.hidden) {
-    toast('Palauk, kol baigsis paieška');
+    toast('Wait for the search to finish.');
     return;
   }
   const title = val('title').trim();
   if (!title) {
-    toast('Įrašyk knygos pavadinimą');
+    toast('Enter a book title.');
     document.getElementById('title').focus();
     return;
   }
@@ -314,7 +352,7 @@ document.getElementById('bookForm').onsubmit = event => {
   try {
     localStorage.setItem(KEY, JSON.stringify(updated));
   } catch {
-    toast('Nepavyko išsaugoti knygos įrenginyje');
+    toast('Could not save the book on this device.');
     return;
   }
   books = updated;
@@ -324,11 +362,11 @@ document.getElementById('bookForm').onsubmit = event => {
   document.getElementById('search').value = '';
   render();
   close('editor');
-  toast(old ? 'Knyga atnaujinta' : 'Knyga išsaugota');
+  toast(old ? 'Book updated.' : 'Book saved.');
 };
 
-function showDetails(id){selectedId=id;let b=books.find(x=>x.id===id);if(!b)return;document.getElementById('detailContent').innerHTML=`<div class="detailtop"><img class="detailcover" src="${esc(b.cover||'')}" onerror="this.style.display='none'"><div><div class="detailtitle">${esc(b.title)}</div><div style="color:#888;font-size:13px">${esc(b.author)}</div><div style="margin-top:9px;font-size:12px">${b.myRating?'★'.repeat(+b.myRating)+'☆'.repeat(5-(+b.myRating)):'Neįvertinta'}</div><div class="source">${b.grRating?'Goodreads: '+esc(b.grRating)+(b.grCount?' · '+esc(Number(b.grCount.replace?.(/\s/g,'') || b.grCount).toLocaleString('lt-LT'))+' įvertinimų':'')+(b.goodreadsCheckedOn?' · '+esc(b.goodreadsCheckedOn):''):'Goodreads reitingas nepridėtas'}</div></div></div><div>${(b.genres||[]).map(g=>`<span class="tag">${esc(g)}</span>`).join('')}</div><div class="detailmeta"><div><span>Puslapiai</span><b>${esc(b.pages||'–')}</b></div><div><span>Kalba</span><b>${esc(b.language||'–')}</b></div><div><span>Leidimo metai</span><b>${esc(b.year||'–')}</b></div><div><span>Leidykla</span><b>${esc(b.publisher||'–')}</b></div><div><span>Statusas</span><b>${esc(b.status)}</b></div><div><span>Skaitymo datos</span><b>${esc(b.startDate||'–')} – ${esc(b.endDate||'–')}</b></div></div>${b.notes?`<b style="font:18px Georgia,serif">Mano atsiliepimas</b><p style="white-space:pre-wrap;line-height:1.6;color:#555">${esc(b.notes)}</p>`:''}<p><a href="${esc(goodreadsBookURL(b.goodreadsUrl) || ('https://www.goodreads.com/search?q='+encodeURIComponent((b.originalTitle||b.title||'')+' '+(b.author||''))))}" target="_blank" rel="noopener" style="color:#555;font-size:12px">${goodreadsBookURL(b.goodreadsUrl)?'Atidaryti kūrinį „Goodreads“':'Ieškoti „Goodreads“'} ↗</a></p>${b.url?`<p><a href="${esc(b.url)}" target="_blank" rel="noopener" style="color:#555;font-size:12px">Atidaryti knygos šaltinį ↗</a></p>`:''}${b.description?`<details><summary>Aprašymas</summary><p style="font-size:13px;line-height:1.6;color:#666">${esc(b.description)}</p></details>`:''}`;open('details')}
-document.getElementById('editBook').onclick=()=>{let b=books.find(x=>x.id===selectedId);close('details');openEditor(b)};document.getElementById('deleteBook').onclick=()=>{if(confirm('Ar tikrai ištrinti šią knygą?')){books=books.filter(b=>b.id!==selectedId);save();close('details');toast('Knyga ištrinta')}};
+function showDetails(id){selectedId=id;let b=books.find(x=>x.id===id);if(!b)return;document.getElementById('detailContent').innerHTML=`<div class="detailtop"><img class="detailcover" src="${esc(b.cover||'')}" onerror="this.style.display='none'"><div><div class="detailtitle">${esc(b.title)}</div><div class="detail-author">${esc(b.author)}</div><div class="rating">${ratingStars(b.myRating)}</div><div class="source">${b.grRating?'Goodreads: '+esc(b.grRating)+(b.grCount?' · '+esc(Number(b.grCount.replace?.(/\s/g,'') || b.grCount).toLocaleString('en-US'))+' ratings':'')+(b.goodreadsCheckedOn?' · '+esc(b.goodreadsCheckedOn):''):'No Goodreads rating'}</div></div></div><div>${(b.genres||[]).map(g=>`<span class="tag">${esc(genreName(g))}</span>`).join('')}</div><div class="detailmeta"><div><span>Pages</span><b>${esc(b.pages||'–')}</b></div><div><span>Language</span><b>${esc(bookLanguage(b.language)||'–')}</b></div><div><span>Publication year</span><b>${esc(b.year||'–')}</b></div><div><span>Publisher</span><b>${esc(b.publisher||'–')}</b></div><div><span>Status</span><b>${esc(statusName(b.status))}</b></div><div><span>Reading dates</span><b>${esc(b.startDate||'–')} – ${esc(b.endDate||'–')}</b></div></div>${b.notes?`<b class="detail-section-title">My review</b><p class="detail-notes">${esc(b.notes)}</p>`:''}<p><a href="${esc(goodreadsBookURL(b.goodreadsUrl) || ('https://www.goodreads.com/search?q='+encodeURIComponent((b.originalTitle||b.title||'')+' '+(b.author||''))))}" target="_blank" rel="noopener">${goodreadsBookURL(b.goodreadsUrl)?'View on Goodreads':'Search Goodreads'} ↗</a></p>${b.url?`<p><a href="${esc(b.url)}" target="_blank" rel="noopener">Open book source ↗</a></p>`:''}${b.description?`<details><summary>Description</summary><p class="detail-description">${esc(b.description)}</p></details>`:''}`;open('details')}
+document.getElementById('editBook').onclick=()=>{let b=books.find(x=>x.id===selectedId);close('details');openEditor(b)};document.getElementById('deleteBook').onclick=()=>{if(confirm('Delete this book?')){books=books.filter(b=>b.id!==selectedId);save();close('details');toast('Book deleted.')}};
 document.getElementById('search').oninput=render;document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{activeFilter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));render()});document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x===b));document.getElementById('libraryPage').style.display=b.dataset.page==='library'?'block':'none';document.getElementById('statsPage').style.display=b.dataset.page==='stats'?'block':'none'});
-document.getElementById('backupBtn').onclick=()=>{let blob=new Blob([JSON.stringify({app:'My Reading Library',version:1,exportedAt:new Date().toISOString(),books},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-reading-library-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('Atsarginė kopija paruošta')};document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();document.getElementById('importFile').onchange=async e=>{let f=e.target.files?.[0];if(!f)return;try{let data=JSON.parse(await f.text()),incoming=Array.isArray(data)?data:data.books;if(!Array.isArray(incoming))throw Error('Netinkamas atsarginės kopijos failas');if(!confirm('Importuoti '+incoming.length+' knygų? Esamos knygos bus sujungtos pagal ID.'))return;let map=new Map(books.map(b=>[String(b.id),b]));incoming.forEach(b=>map.set(String(b.id||Date.now()+Math.random()),b));books=[...map.values()];save();toast('Biblioteka importuota')}catch(err){toast(err.message||'Nepavyko importuoti')}finally{e.target.value=''}};if('serviceWorker' in navigator && location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));render();
+document.getElementById('backupBtn').onclick=()=>{let blob=new Blob([JSON.stringify({app:'Princess Library',version:1,exportedAt:new Date().toISOString(),books},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='princess-library-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('Backup ready.')};document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();document.getElementById('importFile').onchange=async e=>{let f=e.target.files?.[0];if(!f)return;try{let data=JSON.parse(await f.text()),incoming=Array.isArray(data)?data:data.books;if(!Array.isArray(incoming))throw Error('Invalid backup file.');if(!confirm('Import '+incoming.length+' books? Matching entries will be merged by ID.'))return;let map=new Map(books.map(b=>[String(b.id),b]));incoming.forEach(b=>map.set(String(b.id||Date.now()+Math.random()),b));books=[...map.values()];save();toast('Library imported.')}catch(err){toast(err.message||'Could not import the backup.')}finally{e.target.value=''}};if('serviceWorker' in navigator && location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));render();
 </script></body></html>

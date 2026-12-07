@@ -1,13 +1,13 @@
 const veriteEdition = {
   title: 'Veritė', author: 'Colleen Hoover', isbn: '9786094796845',
-  language: 'Lietuvių', publisher: 'Baltų lankų leidyba', year: '2022', pages: 304,
+  language: 'Lithuanian', publisher: 'Baltų lankų leidyba', year: '2022', pages: 304,
   genre: 'Psichologinis trileris', originalTitle: 'Verity',
-  source: 'Pegasas, Knygos.lt ir Lietuvos nacionalinė biblioteka',
+  source: 'Pegasas, Knygos.lt, and the National Library of Lithuania',
   cover: 'https://picfit.pegasas.lt/media/catalog/product/0/0/000000000015001412-1-a-8-3-1a837349040e1467192e4e7dcc528aeaed70d245_9786094796845.jpg?op=resize&q=80&w=400'
 };
 const veritePrint = {
   ...veriteEdition, isbn: '9786094796760', publisher: 'Baltos lankos',
-  source: 'Knygos.lt ir VAGA',
+  source: 'Knygos.lt and VAGA',
   cover: 'https://vaga.lt/image/cache/catalog/data/coveriai/09479676-1000x1000.jpg'
 };
 const verifiedEditions = {
@@ -67,9 +67,9 @@ function cleanBookURL(value) {
 
 function bookLanguage(value) {
   const code = normalizedTitle(value).split(' ')[0];
-  return {lt:'Lietuvių', lit:'Lietuvių', lietuviu:'Lietuvių', en:'English', eng:'English',
-    english:'English', anglu:'English', pl:'Polski', pol:'Polski', de:'Deutsch', ger:'Deutsch',
-    fr:'Français', fre:'Français', es:'Español', spa:'Español'}[code] || bookText(value);
+  return {lt:'Lithuanian', lit:'Lithuanian', lietuviu:'Lithuanian', en:'English', eng:'English',
+    english:'English', anglu:'English', polish:'Polish', lenku:'Polish', french:'French', prancuzu:'French', russian:'Russian', rus:'Russian', rusu:'Russian', german:'German', vokieciu:'German', spanish:'Spanish', ispanu:'Spanish', pl:'Polish', pol:'Polish', polski:'Polish', de:'German', ger:'German', deu:'German', deutsch:'German',
+    fr:'French', fre:'French', fra:'French', francais:'French', es:'Spanish', spa:'Spanish', espanol:'Spanish'}[code] || bookText(value);
 }
 
 async function bookRequest(url, type = 'json', timeout = 9000, headers) {
@@ -212,7 +212,7 @@ async function libraryLinkedBook(url) {
       new URLSearchParams({id, country, entity: 'ebook'}));
     const book = response?.results?.find(item => String(item.trackId) === id && item.kind === 'ebook');
     return book && {
-      title: book.trackName, author: book.artistName, format: 'E. knyga',
+      title: book.trackName, author: book.artistName, format: 'E-book',
       year: bookText(book.releaseDate).match(/^\d{4}/)?.[0], cover: book.artworkUrl100,
       genre: bookList(book.genres).join(' '), description: book.description?.replace(/<[^>]*>/g, ' '),
       source: 'Apple Books'
@@ -278,7 +278,7 @@ async function catalogBooks(isbn, query) {
   const appleBooks = (appleData?.results || []).map(book => ({
     title: book.trackName, author: book.artistName, isbns: [],
     year: bookText(book.releaseDate).match(/^\d{4}/)?.[0],
-    cover: book.artworkUrl100, format: 'E. knyga',
+    cover: book.artworkUrl100, format: 'E-book',
     genre: bookList(book.genres).join(' '), description: book.description?.replace(/<[^>]*>/g, ' '),
     source: 'Apple Books'
   }));
@@ -325,7 +325,7 @@ async function readThroughLookupService(url) {
 
 async function importBook(rawURL, query, onStage = () => {}) {
   const url = rawURL ? cleanBookURL(rawURL) : null;
-  if (rawURL && !url) throw Error('Įklijuok galiojančią knygos nuorodą.');
+  if (rawURL && !url) throw Error('Paste a valid book link.');
   const key = url && url.hostname.replace(/^www\./, '') + url.pathname.replace(/\/$/, '');
   const inputISBN = bookISBN(query) ||
     (url && (bookISBN(url.searchParams.get('isbn')) || bookISBN(url.pathname)));
@@ -333,7 +333,7 @@ async function importBook(rawURL, query, onStage = () => {}) {
   let pageBook = lookupAccess() ? null : verified;
   let alternatives = [];
   if (!pageBook && url) {
-    onStage('Nuskaitomas puslapis ir tikrinami knygynų šaltiniai');
+    onStage('Reading the page and checking bookstores');
     const [page, linked, remote] = await Promise.all([
       bookRequest(url, 'text').then(html => readBookPage(html, url)),
       libraryLinkedBook(url),
@@ -357,9 +357,9 @@ async function importBook(rawURL, query, onStage = () => {}) {
   if (!pageBook && alternatives.length) return {options:alternatives, alternateSource:true};
   const isbn = pageBook?.isbn || inputISBN;
   const title = pageBook?.title || query || titleFromBookURL(url);
-  if (!isbn && !title) throw Error('Pagal šią nuorodą nepavyko atpažinti knygos. Įrašyk pavadinimą arba ISBN.');
+  if (!isbn && !title) throw Error('Could not identify the book from this link. Enter its title or ISBN.');
   const book = {...pageBook, isbn, sources: pageBook?.sources || (pageBook?.source ? [pageBook.source] : [])};
-  onStage(isbn ? 'Tikrinamas leidimas pagal ISBN keliuose kataloguose' : 'Ieškoma knygos keliuose kataloguose');
+  onStage(isbn ? 'Checking the ISBN across book catalogs' : 'Searching book catalogs');
   const search = [title, pageBook?.author].filter(Boolean).join(' ');
   let candidates = await catalogBooks(isbn, search);
   if (isbn && !pageBook?.title && !candidates.length && title) candidates = await catalogBooks('', search);
@@ -391,7 +391,7 @@ async function importBook(rawURL, query, onStage = () => {}) {
   }
   if (!book.title || !book.author) {
     if (book.title && pageBook?.title) return book;
-    throw Error('Knygos pagal šią nuorodą patikimai rasti nepavyko. Pabandyk įvesti pavadinimą kartu su autoriumi arba ISBN.');
+    throw Error('Could not verify the book from this link. Try its title and author, or ISBN.');
   }
   return attachGoodreads(book, rawURL, onStage);
 }
@@ -432,7 +432,7 @@ function bookOptions(candidates) {
 
 async function attachGoodreads(book, rawURL, onStage = () => {}) {
   if (!book.goodreads && book.title && book.author && lookupAccess()) {
-    onStage('Ieškoma kūrinio „Goodreads“ reitingo');
+    onStage('Looking up the Goodreads rating');
     const result = await lookupServiceRequest('/rating',{
       title:book.title, author:book.author, isbn:book.isbn || '',
       originalTitle:book.originalTitle || '', goodreadsUrl:book.goodreadsUrl || ''
@@ -447,7 +447,7 @@ async function attachGoodreads(book, rawURL, onStage = () => {}) {
   const knownRating = verifiedGoodreads[workKey];
   book.goodreads ||= knownRating;
   if (!book.goodreads && book.goodreadsUrl && book.goodreadsUrl !== goodreadsBookURL(rawURL)) {
-    onStage('Tikrinamas kūrinio įvertinimas „Goodreads“');
+    onStage('Checking the Goodreads rating');
     const linkedURL = new URL(book.goodreadsUrl);
     const linked = readBookPage(await bookRequest(linkedURL, 'text'), linkedURL);
     if (linked && normalizedTitle(linked.author) === normalizedTitle(book.author) &&
