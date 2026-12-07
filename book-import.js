@@ -23,6 +23,8 @@ const verifiedGoodreads = {
   }
 };
 
+const lookupServiceOrigin = 'https://my-reading-library-book-lookup.handy-mite-0187.chatgpt.site';
+
 const bookText = value => String(value ?? '').trim();
 const bookList = value => value == null ? [] : Array.isArray(value) ? value : [value];
 const normalizedTitle = value => bookText(value).normalize('NFD').replace(/\p{M}/gu, '')
@@ -70,9 +72,9 @@ function bookLanguage(value) {
     fr:'Français', fre:'Français', es:'Español', spa:'Español'}[code] || bookText(value);
 }
 
-async function bookRequest(url, type = 'json') {
+async function bookRequest(url, type = 'json', timeout = 9000) {
   const request = new AbortController();
-  const timer = setTimeout(() => request.abort(), 9000);
+  const timer = setTimeout(() => request.abort(), timeout);
   try {
     const response = await fetch(url, {credentials: 'omit', referrerPolicy: 'no-referrer', signal: request.signal});
     return response.ok ? await response[type]() : null;
@@ -294,6 +296,21 @@ function fillBookGaps(book, candidate, fields) {
   if (added && candidate.source && !book.sources.includes(candidate.source)) book.sources.push(candidate.source);
 }
 
+async function readThroughLookupService(url) {
+  if (url.protocol !== 'https:' || ['openlibrary.org', 'www.openlibrary.org', 'books.apple.com'].includes(url.hostname)) return null;
+  const endpoint = new URL('/book', lookupServiceOrigin);
+  endpoint.searchParams.set('url', url.href);
+  const data = await bookRequest(endpoint, 'json', 17000);
+  const normalize = item => ({
+    ...item, language: bookLanguage(item.language),
+    sources: [item.source].filter(Boolean)
+  });
+  return data && {
+    book: data.book?.title ? normalize(data.book) : null,
+    alternatives: bookList(data.alternatives).filter(item => item?.title && item.author).map(normalize)
+  };
+}
+
 async function importBook(rawURL, query, onStage = () => {}) {
   const url = rawURL ? cleanBookURL(rawURL) : null;
   if (rawURL && !url) throw Error('Įklijuok galiojančią knygos nuorodą.');
@@ -302,18 +319,30 @@ async function importBook(rawURL, query, onStage = () => {}) {
     (url && (bookISBN(url.searchParams.get('isbn')) || bookISBN(url.pathname)));
   const verified = verifiedEditions[key] || Object.values(verifiedEditions).find(book => book.isbn === inputISBN);
   let pageBook = verified;
+  let alternatives = [];
   if (!pageBook && url) {
-    const [page, linked] = await Promise.all([
+    onStage('Nuskaitomas puslapis ir tikrinami knygynų šaltiniai');
+    const [page, linked, remote] = await Promise.all([
       bookRequest(url, 'text').then(html => readBookPage(html, url)),
-      libraryLinkedBook(url)
+      libraryLinkedBook(url),
+      readThroughLookupService(url)
     ]);
-    pageBook = page || linked;
-    if (page && linked && (!page.isbn || !linked.isbn || page.isbn === linked.isbn)) {
-      const merged = {...page, sources: [page.source]};
-      fillBookGaps(merged, linked, [...editionFields, 'isbn', 'goodreadsUrl']);
+    pageBook = remote?.book || page || linked;
+    alternatives = remote?.alternatives || [];
+    if (pageBook) {
+      const merged = {...pageBook, sources: pageBook.sources || [pageBook.source].filter(Boolean)};
+      for (const extra of [page, linked]) {
+        if (extra && (!merged.isbn || !extra.isbn || merged.isbn === extra.isbn) &&
+            (!merged.author || !extra.author || normalizedTitle(merged.author) === normalizedTitle(extra.author))) {
+          fillBookGaps(merged, extra, [...editionFields, 'isbn', 'goodreadsUrl', 'originalTitle', 'goodreads']);
+        }
+      }
       pageBook = merged;
     }
   }
+  const confirmedAlternate = inputISBN && alternatives.find(option => option.isbn === inputISBN);
+  if (!pageBook && confirmedAlternate) pageBook = confirmedAlternate;
+  if (!pageBook && alternatives.length) return {options:alternatives, alternateSource:true};
   const isbn = pageBook?.isbn || inputISBN;
   const title = pageBook?.title || query || titleFromBookURL(url);
   if (!isbn && !title) throw Error('Pagal šią nuorodą nepavyko atpažinti knygos. Įrašyk pavadinimą arba ISBN.');
