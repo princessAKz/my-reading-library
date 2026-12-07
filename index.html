@@ -32,10 +32,10 @@ body:has(.overlay.show){overflow:hidden;overscroll-behavior:none}
 <section id="libraryPage"><div class="sectionhead"><h2>Mano biblioteka</h2><button class="primary" id="addBtn">＋ Pridėti knygą</button></div><input class="search" id="search" placeholder="Ieškoti knygos ar autoriaus…"><div class="filters" id="filters"><button class="chip active" data-filter="Visos">Visos</button><button class="chip" data-filter="Skaitau">Skaitau</button><button class="chip" data-filter="Perskaityta">Perskaityta</button><button class="chip" data-filter="Noriu skaityti">Noriu skaityti</button></div><div id="bookGrid" class="grid"></div><div id="empty" class="empty" hidden><b>Tavo biblioteka dar tuščia</b>Pridėk pirmąją knygą ir pradėk kaupti savo skaitymo istoriją.</div></section>
 <section id="statsPage" class="statpage"><div class="sectionhead"><h2>Skaitymo statistika</h2></div><div class="statbox"><strong id="sRead">0</strong><span>Perskaitytos knygos</span></div><div class="statbox"><strong id="sPages">0</strong><span>Perskaitytų knygų puslapiai</span></div><div class="statbox"><strong id="sAvg">–</strong><span>Tavo vidutinis įvertinimas</span></div><div class="statbox"><strong id="sGenres">–</strong><span>Dažniausias žanras</span></div></section>
 </main><nav class="bottom"><div class="nav"><button class="active" data-page="library"><span class="ico">▤</span>Biblioteka</button><button data-page="stats"><span class="ico">▥</span>Statistika</button></div></nav>
-<div class="overlay" id="editor"><div class="sheet"><div class="sheettop"><h2 id="editorTitle">Pridėti knygą</h2><button class="close" data-close="editor">×</button></div><form id="bookForm"><input type="hidden" id="bookId"><div class="field"><label>Knygos nuoroda</label><input id="bookUrl" type="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Įklijuok knygos puslapio nuorodą"><div class="hint">Įvedus nuorodą paieška prasideda automatiškai.</div></div><button type="button" class="secondary" id="lookupBtn" style="width:100%">✧ Automatiškai rasti knygos informaciją</button><div class="field"><label>Arba ieškoti pagal pavadinimą / ISBN</label><div class="row"><input id="manualSearch" placeholder="Knygos pavadinimas arba ISBN"><button type="button" class="secondary" id="searchBtn">Ieškoti</button></div></div><div id="lookupProgress" class="lookup-progress" hidden><span class="lookup-spinner" aria-hidden="true"></span><div><strong>Ieškoma knygos</strong><small id="lookupStage"></small></div></div><button type="button" class="secondary" id="lookupAccessBtn">Išplėstinės paieškos prieiga</button><div id="lookupStatus" class="hint" role="status"></div><div id="lookupChoices" class="lookup-choices" hidden></div><div class="coverpreview" id="coverPreview" hidden><img id="previewImg" alt="Knygos viršelis"><div><b id="previewTitle"></b><div class="hint" id="previewSub"></div></div></div>
+<div class="overlay" id="editor"><div class="sheet"><div class="sheettop"><h2 id="editorTitle">Pridėti knygą</h2><button class="close" data-close="editor">×</button></div><form id="bookForm"><input type="hidden" id="bookId"><div class="field"><label>Knygos nuoroda</label><input id="bookUrl" type="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Įklijuok knygos puslapio nuorodą"><div class="hint">Įvedus nuorodą paieška prasideda automatiškai.</div></div><button type="button" class="secondary" id="lookupBtn" style="width:100%">✧ Automatiškai rasti knygos informaciją</button><div class="field"><label>Arba ieškoti pagal pavadinimą / ISBN</label><div class="row"><input id="manualSearch" placeholder="Knygos pavadinimas arba ISBN"><button type="button" class="secondary" id="searchBtn">Ieškoti</button></div></div><div id="lookupProgress" class="lookup-progress" hidden><span class="lookup-spinner" aria-hidden="true"></span><div><strong>Ieškoma knygos</strong><small id="lookupStage"></small></div></div><button type="button" class="secondary" id="lookupAccessBtn">Išplėstinės paieškos prieiga</button> <button type="button" class="secondary" id="lookupAccessCheck">Patikrinti prieigą</button><div id="lookupAccessStatus" class="hint" role="status"></div><div id="lookupStatus" class="hint" role="status"></div><div id="lookupChoices" class="lookup-choices" hidden></div><div class="coverpreview" id="coverPreview" hidden><img id="previewImg" alt="Knygos viršelis"><div><b id="previewTitle"></b><div class="hint" id="previewSub"></div></div></div>
 <div class="field"><label>Pavadinimas *</label><input id="title" required></div><div class="field"><label>Autorius</label><input id="author"></div><div class="row"><div class="field"><label>Puslapių skaičius</label><input id="pages" type="number" min="0"></div><div class="field"><label>Kalba</label><input id="language" placeholder="Lietuvių / English"></div></div><div class="row"><div class="field"><label>Leidimo metai</label><input id="year" type="number" min="0"></div><div class="field"><label>Leidykla</label><input id="publisher"></div></div><div class="field"><label>Žanrai (gali pasirinkti kelis)</label><select id="genres" multiple size="5"><option>Romantika</option><option>Psichologinis trileris</option><option>Detektyvas</option><option>Psichologinė literatūra</option><option>Fantastika</option><option>Mokslinė fantastika</option><option>Drama</option><option>Siaubo literatūra</option><option>Šiuolaikinė grožinė literatūra</option><option>Istorinė literatūra</option><option>Jaunimo literatūra</option><option>Biografija</option><option>Savęs tobulinimas</option><option>Populiarioji mokslinė literatūra</option><option>Kita</option></select><div class="hint">Pasirink kelis žanrus laikydama nuspaudusi Ctrl (kompiuteryje) arba pasirinkdama sąraše.</div></div><div class="row"><div class="field"><label>Skaitymo statusas</label><select id="status"><option>Perskaityta</option><option>Skaitau</option><option>Noriu skaityti</option></select></div><div class="field"><label>Mano įvertinimas</label><select id="myRating"><option value="">Dar neįvertinta</option><option value="1">1 / 5</option><option value="2">2 / 5</option><option value="3">3 / 5</option><option value="4">4 / 5</option><option value="5">5 / 5</option></select></div></div><div class="row"><div class="field"><label>Skaitymo pradžia</label><input id="startDate" type="date"></div><div class="field"><label>Skaitymo pabaiga</label><input id="endDate" type="date"></div></div><div class="row"><div class="field"><label>Goodreads įvertinimas</label><input id="grRating" placeholder="Pvz. 4.21" inputmode="decimal"></div><div class="field"><label>Įvertinimų skaičius</label><input id="grCount" placeholder="Pvz. 125 000" inputmode="numeric"></div></div><div class="hint">Rodomas originalaus kūrinio „Goodreads“ reitingas, kai randamas patikimas atitikmuo.</div><div class="field"><label>Mano atsiliepimas / pastabos</label><textarea id="notes" placeholder="Ką manei apie knygą? Kas patiko, nepatiko, ką norėtum prisiminti?"></textarea></div><div class="field"><label>Viršelio nuotraukos URL (jei reikia)</label><input id="cover" type="url" placeholder="https://…"></div><div class="field"><label>Arba įkelk viršelio nuotrauką</label><input id="coverFile" type="file" accept="image/*"><div class="hint">Nuotrauka bus saugoma tavo įrenginyje kartu su knygos įrašu.</div></div><div class="formactions"><button type="button" class="secondary" data-close="editor">Atšaukti</button><button class="primary" type="submit">Išsaugoti knygą</button></div></form></div></div>
 <div class="overlay" id="details"><div class="sheet"><div class="sheettop"><h2>Knygos informacija</h2><button class="close" data-close="details">×</button></div><div id="detailContent"></div><div class="formactions"><button class="secondary" id="deleteBook">Ištrinti</button><button class="primary" id="editBook">Redaguoti</button></div></div></div><div class="toast" id="toast"></div>
-<script src="book-import.js?v=9"></script>
+<script src="book-import.js?v=10"></script>
 <script>
 const KEY='myReadingLibrary.v1';let books=load(),activeFilter='Visos',selectedId=null,lookupData=null;function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{return []}}function save(){localStorage.setItem(KEY,JSON.stringify(books));render()}function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function toast(s){let t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}function coverHTML(b){return b.cover?`<img loading="lazy" src="${esc(b.cover)}" alt="${esc(b.title)}" onerror="this.remove();this.parentNode.innerHTML='<div class=placeholder>BOOK<br> COVER</div>'">`:`<div class="placeholder">${esc(b.title||'BOOK')}</div>`}
 function render(){document.getElementById('countAll').textContent=books.length;document.getElementById('countRead').textContent=books.filter(b=>b.status==='Perskaityta').length;document.getElementById('countPages').textContent=books.filter(b=>b.status==='Perskaityta').reduce((a,b)=>a+(+b.pages||0),0).toLocaleString('lt-LT');let q=document.getElementById('search').value.toLowerCase();let shown=books.filter(b=>(activeFilter==='Visos'||b.status===activeFilter)&&(`${b.title} ${b.author}`).toLowerCase().includes(q));let grid=document.getElementById('bookGrid');grid.innerHTML=shown.map(b=>`<article class="book" data-id="${b.id}"><div class="cover">${coverHTML(b)}</div><div class="booktitle">${esc(b.title)}</div><div class="bookauthor">${esc(b.author||'')}</div><div class="rating">${b.myRating?('★'.repeat(+b.myRating)+'☆'.repeat(5-(+b.myRating))):'—'} ${b.grRating?`· ${esc(b.grRating)} Goodreads`:''}</div></article>`).join('');document.getElementById('empty').hidden=shown.length>0;document.querySelectorAll('.book').forEach(el=>el.addEventListener('click',()=>showDetails(el.dataset.id)));let read=books.filter(b=>b.status==='Perskaityta'),rated=read.filter(b=>b.myRating);document.getElementById('sRead').textContent=read.length;document.getElementById('sPages').textContent=read.reduce((a,b)=>a+(+b.pages||0),0).toLocaleString('lt-LT');document.getElementById('sAvg').textContent=rated.length?(rated.reduce((a,b)=>a+(+b.myRating),0)/rated.length).toFixed(1)+'/5':'–';let gs={};read.forEach(b=>(b.genres||[]).forEach(g=>gs[g]=(gs[g]||0)+1));document.getElementById('sGenres').textContent=Object.entries(gs).sort((a,b)=>b[1]-a[1])[0]?.[0]||'–'}
@@ -189,7 +189,37 @@ function applyImportedBook(book, status) {
   status.textContent = 'Rasta: ' + book.sources.join(', ') + '.' +
     (missing.length ? ' Trūksta duomenų: ' + missing.join(', ') + '.' : '');
 }
-document.getElementById('lookupAccessBtn').onclick = () => {
+const accessStatus = document.getElementById('lookupAccessStatus');
+let accessCheckSequence = 0;
+async function checkLookupAccess(code) {
+  const sequence = ++accessCheckSequence;
+  if (!code) {
+    accessStatus.textContent = 'Išplėstinei paieškai įvesk prieigos kodą.';
+    return null;
+  }
+  accessStatus.textContent = 'Tikrinama prieiga…';
+  let status = 'unreachable';
+  try {
+    const response = await fetch(new URL('/access', lookupServiceOrigin), {
+      headers:{'x-library-access':code},credentials:'omit',cache:'no-store'
+    });
+    status = (await response.json()).status || status;
+  } catch {}
+  if (sequence !== accessCheckSequence) return null;
+  const messages = {
+    ready:'Prieiga aktyvi. „Scavio“ patvirtino raktą.',
+    invalid_code:'Serveris kodo nepriėmė. Įvesk tą pačią LIBRARY_IMPORT_ACCESS reikšmę, kuri įrašyta serverio nustatymuose.',
+    provider_not_configured:'Serverio nustatymuose trūksta „Scavio“ rakto.',
+    provider_rejected_key:'Prieigos kodas teisingas, bet „Scavio“ atmetė API raktą.',
+    provider_no_credits:'Prieiga veikia, bet „Scavio“ paskyroje nebėra kreditų.',
+    provider_unavailable:'Prieigos kodas teisingas, bet „Scavio“ šiuo metu neatsako.',
+    unreachable:'Nepavyko pasiekti prieigos tikrinimo. Pabandyk vėliau.'
+  };
+  accessStatus.textContent = messages[status] || messages.unreachable;
+  return status;
+}
+document.getElementById('lookupAccessCheck').onclick = () => checkLookupAccess(lookupAccess());
+document.getElementById('lookupAccessBtn').onclick = async () => {
   const code = window.prompt('Įvesk programėlės prieigos kodą. API raktai saugomi serveryje. Palik tuščią, jei nori atjungti prieigą.');
   if (code === null) return;
   const value = code.trim();
@@ -198,9 +228,16 @@ document.getElementById('lookupAccessBtn').onclick = () => {
     return;
   }
   try {
-    if (value) localStorage.setItem(lookupAccessKey, value);
-    else localStorage.removeItem(lookupAccessKey);
-    toast(value ? 'Prieigos kodas išsaugotas' : 'Išplėstinė paieška atjungta');
+    if (!value) {
+      localStorage.removeItem(lookupAccessKey);
+      ++accessCheckSequence;
+      accessStatus.textContent = 'Išplėstinė paieška atjungta.';
+      return;
+    }
+    const status = await checkLookupAccess(value);
+    if (['ready','provider_not_configured','provider_rejected_key','provider_no_credits','provider_unavailable'].includes(status)) {
+      localStorage.setItem(lookupAccessKey, value);
+    }
   } catch {
     toast('Nepavyko išsaugoti prieigos kodo');
   }
