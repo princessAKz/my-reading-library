@@ -21,6 +21,10 @@ body:has(.overlay.show){overflow:hidden;overscroll-behavior:none}
 @keyframes lookup-spin{to{transform:rotate(360deg)}}
 @keyframes lookup-slide{to{transform:translateX(165%)}}
 @media(prefers-reduced-motion:reduce){.lookup-spinner,.lookup-progress::after{animation:none}}
+.lookup-choices{display:grid;gap:7px;margin:12px 0}
+.lookup-choices[hidden]{display:none}
+.lookup-choice{display:grid;gap:3px;text-align:left;background:#fafafa;border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--ink)}
+.lookup-choice small{font-size:12px;color:#666}
 </style></head>
 <body><main class="app">
 <header class="top"><div><div class="brand">my reading library.</div><div class="eyebrow">YOUR PERSONAL BOOK COLLECTION</div></div><div style="display:flex;gap:7px"><button class="iconbtn" id="importBtn" aria-label="Importuoti atsarginę kopiją">＋</button><button class="iconbtn" id="backupBtn" aria-label="Eksportuoti">↥</button></div><input id="importFile" type="file" accept="application/json" hidden></header>
@@ -28,7 +32,7 @@ body:has(.overlay.show){overflow:hidden;overscroll-behavior:none}
 <section id="libraryPage"><div class="sectionhead"><h2>Mano biblioteka</h2><button class="primary" id="addBtn">＋ Pridėti knygą</button></div><input class="search" id="search" placeholder="Ieškoti knygos ar autoriaus…"><div class="filters" id="filters"><button class="chip active" data-filter="Visos">Visos</button><button class="chip" data-filter="Skaitau">Skaitau</button><button class="chip" data-filter="Perskaityta">Perskaityta</button><button class="chip" data-filter="Noriu skaityti">Noriu skaityti</button></div><div id="bookGrid" class="grid"></div><div id="empty" class="empty" hidden><b>Tavo biblioteka dar tuščia</b>Pridėk pirmąją knygą ir pradėk kaupti savo skaitymo istoriją.</div></section>
 <section id="statsPage" class="statpage"><div class="sectionhead"><h2>Skaitymo statistika</h2></div><div class="statbox"><strong id="sRead">0</strong><span>Perskaitytos knygos</span></div><div class="statbox"><strong id="sPages">0</strong><span>Perskaitytų knygų puslapiai</span></div><div class="statbox"><strong id="sAvg">–</strong><span>Tavo vidutinis įvertinimas</span></div><div class="statbox"><strong id="sGenres">–</strong><span>Dažniausias žanras</span></div></section>
 </main><nav class="bottom"><div class="nav"><button class="active" data-page="library"><span class="ico">▤</span>Biblioteka</button><button data-page="stats"><span class="ico">▥</span>Statistika</button></div></nav>
-<div class="overlay" id="editor"><div class="sheet"><div class="sheettop"><h2 id="editorTitle">Pridėti knygą</h2><button class="close" data-close="editor">×</button></div><form id="bookForm"><input type="hidden" id="bookId"><div class="field"><label>Knygos nuoroda</label><input id="bookUrl" type="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Įklijuok knygos puslapio nuorodą"><div class="hint">Įvedus nuorodą paieška prasideda automatiškai.</div></div><button type="button" class="secondary" id="lookupBtn" style="width:100%">✧ Automatiškai rasti knygos informaciją</button><div class="field"><label>Arba ieškoti pagal pavadinimą / ISBN</label><div class="row"><input id="manualSearch" placeholder="Knygos pavadinimas arba ISBN"><button type="button" class="secondary" id="searchBtn">Ieškoti</button></div></div><div id="lookupProgress" class="lookup-progress" hidden><span class="lookup-spinner" aria-hidden="true"></span><div><strong>Ieškoma knygos</strong><small id="lookupStage"></small></div></div><div id="lookupStatus" class="hint" role="status"></div><div class="coverpreview" id="coverPreview" hidden><img id="previewImg" alt="Knygos viršelis"><div><b id="previewTitle"></b><div class="hint" id="previewSub"></div></div></div>
+<div class="overlay" id="editor"><div class="sheet"><div class="sheettop"><h2 id="editorTitle">Pridėti knygą</h2><button class="close" data-close="editor">×</button></div><form id="bookForm"><input type="hidden" id="bookId"><div class="field"><label>Knygos nuoroda</label><input id="bookUrl" type="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Įklijuok knygos puslapio nuorodą"><div class="hint">Įvedus nuorodą paieška prasideda automatiškai.</div></div><button type="button" class="secondary" id="lookupBtn" style="width:100%">✧ Automatiškai rasti knygos informaciją</button><div class="field"><label>Arba ieškoti pagal pavadinimą / ISBN</label><div class="row"><input id="manualSearch" placeholder="Knygos pavadinimas arba ISBN"><button type="button" class="secondary" id="searchBtn">Ieškoti</button></div></div><div id="lookupProgress" class="lookup-progress" hidden><span class="lookup-spinner" aria-hidden="true"></span><div><strong>Ieškoma knygos</strong><small id="lookupStage"></small></div></div><div id="lookupStatus" class="hint" role="status"></div><div id="lookupChoices" class="lookup-choices" hidden></div><div class="coverpreview" id="coverPreview" hidden><img id="previewImg" alt="Knygos viršelis"><div><b id="previewTitle"></b><div class="hint" id="previewSub"></div></div></div>
 <div class="field"><label>Pavadinimas *</label><input id="title" required></div><div class="field"><label>Autorius</label><input id="author"></div><div class="row"><div class="field"><label>Puslapių skaičius</label><input id="pages" type="number" min="0"></div><div class="field"><label>Kalba</label><input id="language" placeholder="Lietuvių / English"></div></div><div class="row"><div class="field"><label>Leidimo metai</label><input id="year" type="number" min="0"></div><div class="field"><label>Leidykla</label><input id="publisher"></div></div><div class="field"><label>Žanrai (gali pasirinkti kelis)</label><select id="genres" multiple size="5"><option>Romantika</option><option>Psichologinis trileris</option><option>Detektyvas</option><option>Psichologinė literatūra</option><option>Fantastika</option><option>Mokslinė fantastika</option><option>Drama</option><option>Siaubo literatūra</option><option>Šiuolaikinė grožinė literatūra</option><option>Istorinė literatūra</option><option>Jaunimo literatūra</option><option>Biografija</option><option>Savęs tobulinimas</option><option>Populiarioji mokslinė literatūra</option><option>Kita</option></select><div class="hint">Pasirink kelis žanrus laikydama nuspaudusi Ctrl (kompiuteryje) arba pasirinkdama sąraše.</div></div><div class="row"><div class="field"><label>Skaitymo statusas</label><select id="status"><option>Perskaityta</option><option>Skaitau</option><option>Noriu skaityti</option></select></div><div class="field"><label>Mano įvertinimas</label><select id="myRating"><option value="">Dar neįvertinta</option><option value="1">1 / 5</option><option value="2">2 / 5</option><option value="3">3 / 5</option><option value="4">4 / 5</option><option value="5">5 / 5</option></select></div></div><div class="row"><div class="field"><label>Skaitymo pradžia</label><input id="startDate" type="date"></div><div class="field"><label>Skaitymo pabaiga</label><input id="endDate" type="date"></div></div><div class="row"><div class="field"><label>Goodreads įvertinimas</label><input id="grRating" placeholder="Pvz. 4.21" inputmode="decimal"></div><div class="field"><label>Įvertinimų skaičius</label><input id="grCount" placeholder="Pvz. 125 000" inputmode="numeric"></div></div><div class="hint">Rodomas originalaus kūrinio „Goodreads“ reitingas, kai randamas patikimas atitikmuo.</div><div class="field"><label>Mano atsiliepimas / pastabos</label><textarea id="notes" placeholder="Ką manei apie knygą? Kas patiko, nepatiko, ką norėtum prisiminti?"></textarea></div><div class="field"><label>Viršelio nuotraukos URL (jei reikia)</label><input id="cover" type="url" placeholder="https://…"></div><div class="field"><label>Arba įkelk viršelio nuotrauką</label><input id="coverFile" type="file" accept="image/*"><div class="hint">Nuotrauka bus saugoma tavo įrenginyje kartu su knygos įrašu.</div></div><div class="formactions"><button type="button" class="secondary" data-close="editor">Atšaukti</button><button class="primary" type="submit">Išsaugoti knygą</button></div></form></div></div>
 <div class="overlay" id="details"><div class="sheet"><div class="sheettop"><h2>Knygos informacija</h2><button class="close" data-close="details">×</button></div><div id="detailContent"></div><div class="formactions"><button class="secondary" id="deleteBook">Ištrinti</button><button class="primary" id="editBook">Redaguoti</button></div></div></div><div class="toast" id="toast"></div>
 <script src="book-import.js"></script>
@@ -55,11 +59,18 @@ let lookupTimer;
 let activeLookupKey = '';
 const lookupProgress = document.getElementById('lookupProgress');
 const lookupStage = document.getElementById('lookupStage');
+const lookupChoices = document.getElementById('lookupChoices');
+
+function clearLookupChoices() {
+  lookupChoices.replaceChildren();
+  lookupChoices.hidden = true;
+}
 
 function resetLookup() {
   clearTimeout(lookupTimer);
   lookupSequence++;
   activeLookupKey = '';
+  clearLookupChoices();
   lookupProgress.hidden = true;
 }
 async function lookup(fromURL) {
@@ -74,6 +85,7 @@ async function lookup(fromURL) {
   const key = fromURL ? url : 'search:' + query;
   if (activeLookupKey === key) return;
   activeLookupKey = key;
+  clearLookupChoices();
   const sequence = ++lookupSequence;
   status.textContent = '';
   const showStage = message => {
@@ -89,29 +101,35 @@ async function lookup(fromURL) {
       status.textContent = 'Paieškos tekstas pasikeitė. Paleisk paiešką dar kartą.';
       return;
     }
-    lookupData = book;
-    if (book.goodreads) {
-      set('grRating', book.goodreads.rating);
-      set('grCount', book.goodreads.count);
+    if (book.options) {
+      status.textContent = 'Pasirink knygą pagal pavadinimą, autorių ir leidimą.';
+      lookupChoices.hidden = false;
+      for (const option of book.options) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'lookup-choice';
+        const title = document.createElement('strong');
+        title.textContent = option.title;
+        const details = document.createElement('small');
+        details.textContent = [option.author, option.language, option.year, option.format,
+          option.isbn ? 'ISBN ' + option.isbn : ''].filter(Boolean).join(' · ');
+        button.append(title, details);
+        button.onclick = async () => {
+          clearLookupChoices();
+          try {
+            const selected = await attachGoodreads(option, url, showStage);
+            if (sequence === lookupSequence) applyImportedBook(selected, status);
+          } catch (error) {
+            if (sequence === lookupSequence) status.textContent = error.message;
+          } finally {
+            if (sequence === lookupSequence) lookupProgress.hidden = true;
+          }
+        };
+        lookupChoices.append(button);
+      }
+    } else {
+      applyImportedBook(book, status);
     }
-    for (const id of ['title','author','pages','language','year','publisher','cover']) {
-      if (book[id]) set(id, book[id]);
-    }
-    const genre = genrePatterns.find(([, pattern]) => pattern.test(book.genre || ''))?.[0];
-    const genres = document.getElementById('genres');
-    if (genre && !genres.selectedOptions.length) genres.value = genre;
-    const preview = document.getElementById('coverPreview');
-    preview.hidden = !book.cover;
-    if (book.cover) {
-      document.getElementById('previewImg').src = book.cover;
-      document.getElementById('previewTitle').textContent = book.title;
-      document.getElementById('previewSub').textContent = book.author || '';
-    }
-    const missing = [['author','autorius'],['pages','puslapių skaičius'],['language','kalba'],
-      ['year','leidimo metai'],['publisher','leidykla'],['cover','viršelis'],['genres','žanras'],['grRating','Goodreads reitingas']]
-      .filter(([id]) => !val(id)).map(([,label]) => label);
-    status.textContent = 'Rasta: ' + book.sources.join(', ') + '.' +
-      (missing.length ? ' Trūksta duomenų: ' + missing.join(', ') + '.' : '');
   } catch (error) {
     if (sequence === lookupSequence) status.textContent = error.message;
   } finally {
@@ -121,7 +139,40 @@ async function lookup(fromURL) {
     }
   }
 }
+function applyImportedBook(book, status) {
+  const previous = lookupData;
+  lookupData = book;
+  for (const [id, field] of [['grRating','rating'],['grCount','count']]) {
+    if (book.goodreads?.[field] || previous?.goodreads?.[field] === val(id)) {
+      set(id, book.goodreads?.[field] || '');
+    }
+  }
+  for (const id of ['title','author','pages','language','year','publisher','cover']) {
+    if (book[id] || String(previous?.[id] ?? '') === val(id)) set(id, book[id] || '');
+  }
+  const genre = genrePatterns.find(([, pattern]) => pattern.test(book.genre || ''))?.[0];
+  const genres = document.getElementById('genres');
+  const previousGenre = genrePatterns.find(([, pattern]) => pattern.test(previous?.genre || ''))?.[0];
+  if (!genres.selectedOptions.length || (genres.selectedOptions.length === 1 && genres.value === previousGenre)) {
+    genres.value = genre || '';
+  }
+  const preview = document.getElementById('coverPreview');
+  preview.hidden = !val('cover');
+  if (book.cover) {
+    document.getElementById('previewImg').src = book.cover;
+    document.getElementById('previewTitle').textContent = book.title;
+    document.getElementById('previewSub').textContent = book.author || '';
+  }
+  const missing = [['author','autorius'],['pages','puslapių skaičius'],['language','kalba'],
+    ['year','leidimo metai'],['publisher','leidykla'],['cover','viršelis'],['genres','žanras'],['grRating','Goodreads reitingas']]
+    .filter(([id]) => !val(id)).map(([,label]) => label);
+  status.textContent = 'Rasta: ' + book.sources.join(', ') + '.' +
+    (missing.length ? ' Trūksta duomenų: ' + missing.join(', ') + '.' : '');
+}
 document.getElementById('lookupBtn').onclick = () => lookup(true);
+document.getElementById('manualSearch').addEventListener('input', () => {
+  if (activeLookupKey.startsWith('search:') || !lookupChoices.hidden) resetLookup();
+});
 const bookUrlInput = document.getElementById('bookUrl');
 bookUrlInput.addEventListener('input', () => {
   resetLookup();
