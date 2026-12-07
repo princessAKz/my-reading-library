@@ -37,8 +37,23 @@ body:has(.overlay.show){overflow:hidden;overscroll-behavior:none}
 #lookupAccessSettings{margin:12px 0;color:#666;font-size:12px}
 #lookupAccessSettings summary{cursor:pointer}
 .lookup-access-actions{margin-top:8px}
-</style><link rel="stylesheet" href="princess.css?v=15"></head>
-<body><main class="app">
+</style><link rel="stylesheet" href="princess.css?v=16"></head>
+<body>
+<div class="opening" id="opening" hidden aria-hidden="true">
+  <div class="opening-mark">
+    <span class="opening-glow"></span>
+    <div class="opening-tile">
+      <img src="princess-icon-180.png" alt="" width="180" height="180" fetchpriority="high">
+    </div>
+    <span class="opening-sparkle"></span>
+    <span class="opening-sparkle"></span>
+    <span class="opening-sparkle"></span>
+    <span class="opening-sparkle"></span>
+    <span class="opening-sparkle"></span>
+    <span class="opening-sparkle"></span>
+  </div>
+</div>
+<main class="app">
 <header class="top"><div><h1 class="brand" style="margin:0">Princess Library</h1></div><div style="display:flex;gap:7px"><button class="iconbtn" id="importBtn" aria-label="Import backup">＋</button><button class="iconbtn" id="backupBtn" aria-label="Export backup">↥</button></div><input id="importFile" type="file" accept="application/json" hidden></header>
 <section class="stats"><div class="stat"><strong id="countAll">0</strong><span>Books</span></div><div class="stat"><strong id="countRead">0</strong><span>Read</span></div><div class="stat"><strong id="countPages">0</strong><span>Pages</span></div></section>
 <section id="libraryPage"><div class="sectionhead"><h2>My library</h2><button class="primary" id="addBtn">+ Add book</button></div><input class="search" id="search" placeholder="Search by title or author…"><div class="filters" id="filters"><button class="chip active" data-filter="Visos">All</button><button class="chip" data-filter="Skaitau">Reading</button><button class="chip" data-filter="Perskaityta">Read</button><button class="chip" data-filter="Noriu skaityti">Want to read</button></div><div id="bookGrid" class="grid"></div><div id="empty" class="empty" hidden><b>Your library is empty</b>Add your first book to start your library.</div></section>
@@ -378,4 +393,39 @@ function showDetails(id){selectedId=id;let b=books.find(x=>x.id===id);if(!b)retu
 document.getElementById('editBook').onclick=()=>{let b=books.find(x=>x.id===selectedId);close('details');openEditor(b)};document.getElementById('deleteBook').onclick=()=>{if(confirm('Delete this book?')){books=books.filter(b=>b.id!==selectedId);save();close('details');toast('Book deleted.')}};
 document.getElementById('search').oninput=render;document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{activeFilter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));render()});document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x===b));document.getElementById('libraryPage').style.display=b.dataset.page==='library'?'block':'none';document.getElementById('statsPage').style.display=b.dataset.page==='stats'?'block':'none'});
 document.getElementById('backupBtn').onclick=()=>{let blob=new Blob([JSON.stringify({app:'Princess Library',version:1,exportedAt:new Date().toISOString(),books},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='princess-library-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('Backup ready.')};document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();document.getElementById('importFile').onchange=async e=>{let f=e.target.files?.[0];if(!f)return;try{let data=JSON.parse(await f.text()),incoming=Array.isArray(data)?data:data.books;if(!Array.isArray(incoming))throw Error('Invalid backup file.');if(!confirm('Import '+incoming.length+' books? Matching entries will be merged by ID.'))return;let map=new Map(books.map(b=>[String(b.id),b]));incoming.forEach(b=>map.set(String(b.id||Date.now()+Math.random()),b));books=[...map.values()];save();toast('Library imported.')}catch(err){toast(err.message||'Could not import the backup.')}finally{e.target.value=''}};if('serviceWorker' in navigator && location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));render();
-</script></body></html>
+</script>
+<script>
+{
+  const opening = document.getElementById('opening');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let lastVisible = false;
+  let fallback;
+
+  function hideOpening() {
+    clearTimeout(fallback);
+    opening.hidden = true;
+  }
+
+  function showOpeningOnEntry() {
+    const visible = document.visibilityState === 'visible';
+    if (!visible) hideOpening();
+    if (visible && !lastVisible && !reducedMotion.matches) {
+      opening.hidden = false;
+      fallback = setTimeout(hideOpening, 1300);
+    }
+    lastVisible = visible;
+  }
+
+  opening.addEventListener('animationend', event => {
+    if (event.target === opening && event.animationName === 'opening-reveal') hideOpening();
+  });
+  document.addEventListener('visibilitychange', showOpeningOnEntry);
+  window.addEventListener('pagehide', () => {
+    lastVisible = false;
+    hideOpening();
+  });
+  window.addEventListener('pageshow', showOpeningOnEntry);
+  showOpeningOnEntry();
+}
+</script>
+</body></html>
