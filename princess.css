@@ -23,15 +23,19 @@
 }
 :root {
   color-scheme: light;
-  --bg: #F8F2ED;
-  --heading: #30251F;
-  --ink: #493B32;
-  --muted: #6D5E54;
-  --accent: #785537;
-  --soft: #EFE2D4;
-  --gold: #C6A581;
-  --line: #E5D6C9;
-  --surface: #FFFCF9;
+  --bg: #FFFFFF;
+  --surface: #FFFFFF;
+  --heading: #242427;
+  --ink: #242427;
+  --accent: #242427;
+  --muted: #65656D;
+  --field: #F6F6F7;
+  --soft: #FAF3F0;
+  --pressed: #F2E6E1;
+  --button-line: #E5D6D0;
+  --gold: #F4D36A;
+  --star-outline: #D6D6DB;
+  --line: #E5E5E9;
 }
 body {font:400 16px/1.5 Geist,system-ui,sans-serif}
 [hidden] {display:none!important}
@@ -43,33 +47,36 @@ a {color:var(--accent);font-weight:500;text-underline-offset:3px}
 .iconbtn,.secondary,.close {color:var(--accent);background:var(--surface);border-color:var(--line)}
 .iconbtn,.close {width:44px;height:44px;flex-shrink:0}
 .primary,.secondary {font-size:14px;font-weight:600;min-height:44px}
-.primary {background:var(--accent);color:var(--surface)}
-.primary:hover {background:var(--heading)}
+.primary {background:var(--soft);color:var(--ink);border:1px solid var(--button-line)}
+.primary:active {background:var(--pressed)}
 .sectionhead {gap:12px;flex-wrap:wrap}
 .sectionhead h2,.sheettop h2 {font:600 clamp(24px, 5vw, 28px)/1.2 Geist,system-ui,sans-serif;color:var(--heading)}
 .stats {gap:8px}
 .stat strong,.statbox strong {font:600 26px/1.2 Geist,system-ui,sans-serif;color:var(--heading)}
 .stat span,.statbox span {font-size:14px;color:var(--muted)}
-.search,.field input,.field select,.field textarea,.field [type="file"] {color:var(--ink);background:var(--surface);border-color:var(--line)}
+.search,.field input,.field select,.field textarea,.field [type="file"] {color:var(--ink);background:var(--field);border-color:var(--line)}
 .search::placeholder,.field input::placeholder,.field textarea::placeholder {color:var(--muted);opacity:1}
 .chip {font-size:14px;font-weight:500;background:var(--surface);color:var(--muted)}
-.chip.active {background:var(--soft);border-color:var(--gold);color:var(--accent)}
+.chip.active {background:var(--soft);border-color:var(--button-line);color:var(--accent)}
 .grid {grid-template-columns:repeat(auto-fill,minmax(min(100%,108px),1fr))}
-.cover,.coverpreview img {background:var(--soft)}
+.book {background:var(--surface)}
+.cover,.coverpreview img {background:var(--surface);border:1px solid var(--line)}
 .placeholder {font:500 14px/1.3 Geist,system-ui,sans-serif;color:var(--muted)}
 .booktitle {font-size:17px;font-weight:600;color:var(--heading);line-height:1.35;min-block-size:2.7em}
 .bookauthor {font-size:14px;color:var(--muted);line-height:1.4;min-block-size:1.4em}
 .rating,.source {font-size:14px;font-weight:500;color:var(--accent);overflow-wrap:anywhere}
 .card-ratings {display:grid;gap:3px;margin-top:6px;color:var(--accent)}
-.goodreads-rating {display:flex;align-items:baseline;gap:4px;white-space:nowrap;line-height:1.4;font-size:clamp(12px,3.5vw,14px);font-weight:500}
-.goodreads-rating span:first-child {font-variant-numeric:tabular-nums;font-weight:600}
+.goodreads-rating {display:flex;align-items:baseline;gap:3px;white-space:nowrap;line-height:1.4;font-size:clamp(12px,3.5vw,14px);font-weight:500}
+.goodreads-rating .rating-value {font-variant-numeric:tabular-nums;font-weight:600}
+.goodreads-star {color:var(--gold);font-size:.92em;flex:none}
 .personal-rating {font-size:14px;line-height:1.25}
-.rating-stars {color:var(--gold);text-shadow:0 0 1px var(--accent);white-space:nowrap;letter-spacing:.025em}
+.rating-stars {color:var(--gold);white-space:nowrap;letter-spacing:.025em}
+.rating-stars .empty-stars {color:var(--star-outline)}
 .empty b {font:600 24px/1.25 Geist,system-ui,sans-serif;color:var(--heading)}
-.bottom {background:#f8f2edf2}
-.nav button {font-size:14px;font-weight:500;color:var(--muted)}
-.nav button.active {color:var(--accent);font-weight:600}
-.overlay {background:#30251f66}
+.bottom {background:var(--bg)}
+.nav button {font-size:14px;font-weight:500;color:var(--muted);padding:5px 12px;border-radius:12px}
+.nav button.active {background:var(--soft);color:var(--accent);font-weight:600}
+.overlay {background:#24242766}
 .sheet {background:var(--bg)}
 .field label,.rating-field legend {color:var(--muted);font-size:14px}
 .hint,#lookupAccessSettings,.lookup-progress small {font-size:14px;color:var(--muted)}
@@ -89,8 +96,8 @@ a {color:var(--accent);font-weight:500;text-underline-offset:3px}
 .rating-field legend {padding:0;margin-bottom:7px}
 .star-picker {display:flex;flex-wrap:wrap;gap:4px;align-items:center}
 .star-picker label {display:grid;place-items:center;min-width:44px;min-height:44px;border-radius:12px;
-  color:var(--accent);font-size:28px;line-height:1;cursor:pointer}
-.star-picker label[data-filled] {color:var(--gold);text-shadow:0 0 1px var(--accent)}
+  color:var(--star-outline);font-size:28px;line-height:1;cursor:pointer}
+.star-picker label[data-filled] {color:var(--gold)}
 .star-picker label:hover {background:var(--soft)}
 .star-picker input {position:absolute;width:1px;height:1px;opacity:0}
 .star-picker input:focus-visible + label {outline:2px solid var(--accent);outline-offset:-2px}

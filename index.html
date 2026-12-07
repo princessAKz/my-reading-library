@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#F8F2ED">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Princess Library">
 <title>Princess Library</title>
-<link rel="manifest" href="manifest.webmanifest?v=13">
+<link rel="manifest" href="manifest.webmanifest?v=15">
 <link rel="icon" href="princess-icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="princess-icon-180.png">
 <style>
@@ -37,7 +37,7 @@ body:has(.overlay.show){overflow:hidden;overscroll-behavior:none}
 #lookupAccessSettings{margin:12px 0;color:#666;font-size:12px}
 #lookupAccessSettings summary{cursor:pointer}
 .lookup-access-actions{margin-top:8px}
-</style><link rel="stylesheet" href="princess.css?v=14"></head>
+</style><link rel="stylesheet" href="princess.css?v=15"></head>
 <body><main class="app">
 <header class="top"><div><h1 class="brand" style="margin:0">Princess Library</h1></div><div style="display:flex;gap:7px"><button class="iconbtn" id="importBtn" aria-label="Import backup">＋</button><button class="iconbtn" id="backupBtn" aria-label="Export backup">↥</button></div><input id="importFile" type="file" accept="application/json" hidden></header>
 <section class="stats"><div class="stat"><strong id="countAll">0</strong><span>Books</span></div><div class="stat"><strong id="countRead">0</strong><span>Read</span></div><div class="stat"><strong id="countPages">0</strong><span>Pages</span></div></section>
@@ -56,7 +56,7 @@ const statusName = value => statusNames[value] || value;
 const ratingNumber = value => Number.isInteger(Number(value)) && Number(value) >= 1 && Number(value) <= 5 ? Number(value) : 0;
 function ratingStars(value, empty = 'Not rated') {
   const rating = ratingNumber(value);
-  return rating ? `<span class="rating-stars" role="img" aria-label="${rating} out of 5 stars">${'★'.repeat(rating) + '☆'.repeat(5 - rating)}</span>` : empty;
+  return rating ? `<span class="rating-stars" role="img" aria-label="${rating} out of 5 stars">${'★'.repeat(rating)}<span class="empty-stars">${'☆'.repeat(5 - rating)}</span></span>` : empty;
 }
 const KEY='myReadingLibrary.v1';let books=load(),activeFilter='Visos',selectedId=null,lookupData=null;function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{return []}}function save(){localStorage.setItem(KEY,JSON.stringify(books));render()}function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function toast(s){let t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}function coverHTML(b){return b.cover?`<img loading="lazy" src="${esc(b.cover)}" alt="${esc(b.title)}" onerror="this.remove();this.parentNode.innerHTML='<div class=placeholder>BOOK<br> COVER</div>'">`:`<div class="placeholder">${esc(b.title||'BOOK')}</div>`}
 function cardRatings(book) {
@@ -64,7 +64,7 @@ function cardRatings(book) {
   const goodreads = book.grRating;
   if (!personal && !goodreads) return '';
   return `<div class="card-ratings">
-    ${goodreads ? `<div class="goodreads-rating"><span>${esc(goodreads)}</span> <span>Goodreads</span></div>` : ''}
+    ${goodreads ? `<div class="goodreads-rating"><span class="goodreads-star" aria-hidden="true">★</span><span class="rating-value">${esc(goodreads)}</span> <span>Goodreads</span></div>` : ''}
     ${personal ? `<div class="personal-rating">${ratingStars(personal)}</div>` : ''}
   </div>`;
 }
@@ -374,7 +374,7 @@ document.getElementById('bookForm').onsubmit = event => {
   toast(old ? 'Book updated.' : 'Book saved.');
 };
 
-function showDetails(id){selectedId=id;let b=books.find(x=>x.id===id);if(!b)return;document.getElementById('detailContent').innerHTML=`<div class="detailtop"><img class="detailcover" src="${esc(b.cover||'')}" onerror="this.style.display='none'"><div><div class="detailtitle">${esc(b.title)}</div><div class="detail-author">${esc(b.author)}</div><div class="rating">${ratingStars(b.myRating)}</div><div class="source">${b.grRating?'Goodreads: '+esc(b.grRating)+(b.grCount?' · '+esc(Number(b.grCount.replace?.(/\s/g,'') || b.grCount).toLocaleString('en-US'))+' ratings':'')+(b.goodreadsCheckedOn?' · '+esc(b.goodreadsCheckedOn):''):'No Goodreads rating'}</div></div></div><div>${(b.genres||[]).map(g=>`<span class="tag">${esc(genreName(g))}</span>`).join('')}</div><div class="detailmeta"><div><span>Pages</span><b>${esc(b.pages||'–')}</b></div><div><span>Language</span><b>${esc(bookLanguage(b.language)||'–')}</b></div><div><span>Publication year</span><b>${esc(b.year||'–')}</b></div><div><span>Publisher</span><b>${esc(b.publisher||'–')}</b></div><div><span>Status</span><b>${esc(statusName(b.status))}</b></div><div><span>Reading dates</span><b>${esc(b.startDate||'–')} – ${esc(b.endDate||'–')}</b></div></div>${b.notes?`<b class="detail-section-title">My review</b><p class="detail-notes">${esc(b.notes)}</p>`:''}<p><a href="${esc(goodreadsBookURL(b.goodreadsUrl) || ('https://www.goodreads.com/search?q='+encodeURIComponent((b.originalTitle||b.title||'')+' '+(b.author||''))))}" target="_blank" rel="noopener">${goodreadsBookURL(b.goodreadsUrl)?'View on Goodreads':'Search Goodreads'} ↗</a></p>${b.url?`<p><a href="${esc(b.url)}" target="_blank" rel="noopener">Open book source ↗</a></p>`:''}${b.description?`<details><summary>Description</summary><p class="detail-description">${esc(b.description)}</p></details>`:''}`;open('details')}
+function showDetails(id){selectedId=id;let b=books.find(x=>x.id===id);if(!b)return;document.getElementById('detailContent').innerHTML=`<div class="detailtop"><img class="detailcover" src="${esc(b.cover||'')}" onerror="this.style.display='none'"><div><div class="detailtitle">${esc(b.title)}</div><div class="detail-author">${esc(b.author)}</div><div class="rating">${ratingStars(b.myRating)}</div><div class="source">${b.grRating?'<span class="goodreads-star" aria-hidden="true">★</span> Goodreads: '+esc(b.grRating)+(b.grCount?' · '+esc(Number(b.grCount.replace?.(/\s/g,'') || b.grCount).toLocaleString('en-US'))+' ratings':'')+(b.goodreadsCheckedOn?' · '+esc(b.goodreadsCheckedOn):''):'No Goodreads rating'}</div></div></div><div>${(b.genres||[]).map(g=>`<span class="tag">${esc(genreName(g))}</span>`).join('')}</div><div class="detailmeta"><div><span>Pages</span><b>${esc(b.pages||'–')}</b></div><div><span>Language</span><b>${esc(bookLanguage(b.language)||'–')}</b></div><div><span>Publication year</span><b>${esc(b.year||'–')}</b></div><div><span>Publisher</span><b>${esc(b.publisher||'–')}</b></div><div><span>Status</span><b>${esc(statusName(b.status))}</b></div><div><span>Reading dates</span><b>${esc(b.startDate||'–')} – ${esc(b.endDate||'–')}</b></div></div>${b.notes?`<b class="detail-section-title">My review</b><p class="detail-notes">${esc(b.notes)}</p>`:''}<p><a href="${esc(goodreadsBookURL(b.goodreadsUrl) || ('https://www.goodreads.com/search?q='+encodeURIComponent((b.originalTitle||b.title||'')+' '+(b.author||''))))}" target="_blank" rel="noopener">${goodreadsBookURL(b.goodreadsUrl)?'View on Goodreads':'Search Goodreads'} ↗</a></p>${b.url?`<p><a href="${esc(b.url)}" target="_blank" rel="noopener">Open book source ↗</a></p>`:''}${b.description?`<details><summary>Description</summary><p class="detail-description">${esc(b.description)}</p></details>`:''}`;open('details')}
 document.getElementById('editBook').onclick=()=>{let b=books.find(x=>x.id===selectedId);close('details');openEditor(b)};document.getElementById('deleteBook').onclick=()=>{if(confirm('Delete this book?')){books=books.filter(b=>b.id!==selectedId);save();close('details');toast('Book deleted.')}};
 document.getElementById('search').oninput=render;document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{activeFilter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));render()});document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x===b));document.getElementById('libraryPage').style.display=b.dataset.page==='library'?'block':'none';document.getElementById('statsPage').style.display=b.dataset.page==='stats'?'block':'none'});
 document.getElementById('backupBtn').onclick=()=>{let blob=new Blob([JSON.stringify({app:'Princess Library',version:1,exportedAt:new Date().toISOString(),books},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='princess-library-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('Backup ready.')};document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();document.getElementById('importFile').onchange=async e=>{let f=e.target.files?.[0];if(!f)return;try{let data=JSON.parse(await f.text()),incoming=Array.isArray(data)?data:data.books;if(!Array.isArray(incoming))throw Error('Invalid backup file.');if(!confirm('Import '+incoming.length+' books? Matching entries will be merged by ID.'))return;let map=new Map(books.map(b=>[String(b.id),b]));incoming.forEach(b=>map.set(String(b.id||Date.now()+Math.random()),b));books=[...map.values()];save();toast('Library imported.')}catch(err){toast(err.message||'Could not import the backup.')}finally{e.target.value=''}};if('serviceWorker' in navigator && location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));render();
