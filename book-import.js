@@ -1,9 +1,18 @@
+const veriteEdition = {
+  title: 'Veritė', author: 'Colleen Hoover', isbn: '9786094796845',
+  language: 'Lietuvių', publisher: 'Baltų lankų leidyba', year: '2022', pages: 304,
+  genre: 'Psichologinis trileris', originalTitle: 'Verity',
+  source: 'Pegasas, Knygos.lt ir Lietuvos nacionalinė biblioteka',
+  cover: 'https://picfit.pegasas.lt/media/catalog/product/0/0/000000000015001412-1-a-8-3-1a837349040e1467192e4e7dcc528aeaed70d245_9786094796845.jpg?op=resize&q=80&w=400'
+};
 const verifiedEditions = {
-  'pegasas.lt/verite-e-knyga-15001412': {
-    title: 'Veritė', author: 'Colleen Hoover', isbn: '9786094796845',
-    language: 'Lietuvių', publisher: 'Baltų lankų leidyba', year: '2022',
-    genre: 'Psichologinis trileris', source: 'Pegasas ir Lietuvos nacionalinė biblioteka',
-    cover: 'https://picfit.pegasas.lt/media/catalog/product/0/0/000000000015001412-1-a-8-3-1a837349040e1467192e4e7dcc528aeaed70d245_9786094796845.jpg?op=resize&q=80&w=400'
+  'pegasas.lt/verite-e-knyga-15001412': veriteEdition,
+  'knygos.lt/lt/elektronines-knygos/verite-1atbf': veriteEdition
+};
+const verifiedGoodreads = {
+  'verity|colleen hoover': {
+    url: 'https://www.goodreads.com/book/show/59218704-verity',
+    rating: '4.27', count: '4381304', checkedOn: '2026-12-07'
   }
 };
 
@@ -60,6 +69,20 @@ function structuredBooks(value) {
     .flatMap(key => structuredBooks(value[key]))];
 }
 
+function goodreadsBookURL(value) {
+  const url = bookURL(value);
+  return url && ['goodreads.com', 'www.goodreads.com'].includes(url.hostname) &&
+    /^\/book\/show\/\d+/.test(url.pathname) ? 'https://www.goodreads.com' + url.pathname : '';
+}
+
+function goodreadsRating(value, url) {
+  const rating = Number(value?.ratingValue);
+  const count = Number(value?.ratingCount);
+  return url && rating > 0 && rating <= 5 && Number.isInteger(count) && count > 0
+    ? {url, rating: String(rating), count: String(count), checkedOn: new Date().toISOString().slice(0, 10)}
+    : null;
+}
+
 function readBookPage(html, url) {
   if (!html) return null;
   const template = document.createElement('template');
@@ -82,8 +105,14 @@ function readBookPage(html, url) {
     .flatMap(bookList).map(bookISBN).find(Boolean) || '';
   if (!book && !isbn && !/^book/i.test(meta('og:type'))) return null;
   const cover = bookList(book?.image || product?.image || meta('og:image'))[0];
+  const goodreadsUrl = goodreadsBookURL(url.href) || bookList(book?.sameAs)
+    .map(goodreadsBookURL).find(Boolean);
+  const originalTitle = bookList(book?.workTranslation).length ? '' :
+    bookText(book?.translationOfWork?.name || book?.exampleOfWork?.name || book?.alternativeHeadline);
   return {
-    isbn, title: bookText(book?.name || product?.name || meta('og:title')),
+    isbn, originalTitle, goodreadsUrl,
+    goodreads: goodreadsRating(book?.aggregateRating, goodreadsBookURL(url.href)),
+    title: bookText(book?.name || product?.name || meta('og:title')),
     author: bookList(book?.author || meta('book:author', 'author')).map(a => bookText(a.name || a)).filter(Boolean).join(', '),
     pages: parseInt(book?.numberOfPages, 10) || '',
     language: bookLanguage(book?.inLanguage?.name || book?.inLanguage || meta('books:language')),
@@ -115,8 +144,11 @@ async function catalogBooks(isbn, query) {
     q: isbn ? 'isbn:' + isbn : query, limit: '8',
     fields: 'title,author_name,isbn,subject,cover_i'
   });
-  const [googleData, openData, edition] = await Promise.all([
-    bookRequest(google), bookRequest(open), isbn ? bookRequest('https://openlibrary.org/isbn/' + isbn + '.json') : null
+  const apple = new URL('https://itunes.apple.com/search');
+  apple.search = new URLSearchParams({term: query, entity: 'ebook', limit: '8'});
+  const [googleData, openData, edition, appleData] = await Promise.all([
+    bookRequest(google), bookRequest(open), isbn ? bookRequest('https://openlibrary.org/isbn/' + isbn + '.json') : null,
+    !isbn && query ? bookRequest(apple) : null
   ]);
   const googleBooks = (googleData?.items || []).map(({volumeInfo: book}) => ({
     title: book.title, author: bookList(book.authors).join(', '),
@@ -143,7 +175,12 @@ async function catalogBooks(isbn, query) {
       source: 'Open Library'
     });
   }
-  return [...googleBooks, ...openBooks];
+  const appleBooks = (appleData?.results || []).map(book => ({
+    title: book.trackName, author: book.artistName, isbns: [],
+    genre: bookList(book.genres).join(' '), description: book.description?.replace(/<[^>]*>/g, ' '),
+    source: 'Apple Books'
+  }));
+  return [...googleBooks, ...openBooks, ...appleBooks];
 }
 
 function fillBookGaps(book, candidate, fields) {
@@ -161,9 +198,10 @@ async function importBook(rawURL, query) {
   const url = rawURL ? bookURL(rawURL) : null;
   if (rawURL && !url) throw Error('Įklijuok galiojančią knygos nuorodą.');
   const key = url && url.hostname.replace(/^www\./, '') + url.pathname.replace(/\/$/, '');
-  const verified = verifiedEditions[key] || Object.values(verifiedEditions).find(book => book.isbn === bookISBN(query));
+  const inputISBN = bookISBN(query) || bookISBN(rawURL);
+  const verified = verifiedEditions[key] || Object.values(verifiedEditions).find(book => book.isbn === inputISBN);
   const pageBook = verified || (url && readBookPage(await bookRequest(url, 'text'), url));
-  const isbn = pageBook?.isbn || bookISBN(query) || bookISBN(rawURL);
+  const isbn = pageBook?.isbn || inputISBN;
   const title = pageBook?.title || query || titleFromBookURL(url);
   if (!isbn && !title) throw Error('Pagal šią nuorodą nepavyko atpažinti knygos. Įrašyk pavadinimą arba ISBN.');
   const book = {...pageBook, isbn, sources: pageBook?.source ? [pageBook.source] : []};
@@ -187,5 +225,15 @@ async function importBook(rawURL, query) {
     }
   }
   if (!book.title) throw Error('Knygos pagal šią nuorodą patikimai rasti nepavyko. Pabandyk įvesti pavadinimą arba ISBN.');
+  const workTitle = book.originalTitle || book.title;
+  const workKey = normalizedTitle(workTitle) + '|' + normalizedTitle(book.author);
+  const knownRating = verifiedGoodreads[workKey];
+  book.goodreads ||= knownRating;
+  if (!book.goodreads && book.goodreadsUrl && book.goodreadsUrl !== goodreadsBookURL(rawURL)) {
+    const linkedURL = new URL(book.goodreadsUrl);
+    const linked = readBookPage(await bookRequest(linkedURL, 'text'), linkedURL);
+    if (linked && normalizedTitle(linked.author) === normalizedTitle(book.author) &&
+        normalizedTitle(linked.title) === normalizedTitle(workTitle)) book.goodreads = linked.goodreads;
+  }
   return book;
 }
