@@ -1,6 +1,6 @@
-const CACHE = 'my-reading-library-v13';
+const CACHE = 'my-reading-library-v14';
 const CORE = [
-  './', './index.html', './book-import.js?v=13', './manifest.webmanifest?v=13', './princess.css',
+  './', './index.html', './book-import.js?v=13', './manifest.webmanifest?v=13', './princess.css?v=14',
   './princess-icon-180.png', './princess-icon-192.png', './princess-icon-512.png',
   './fonts/geist-latin.woff2', './fonts/geist-latin-ext.woff2', './fonts/instrument-serif.woff2'
 ];
