@@ -147,11 +147,82 @@ function readBookPage(html, url) {
   };
 }
 
+function openLibraryEdition(book, work, options = {}) {
+  const language = book.languages?.[0]?.key?.split('/').pop() || book.language?.[0];
+  const cover = book.covers?.find(id => id > 0) || book.cover_i;
+  return {
+    title: book.title, author: work.author || '', isbn: [...bookList(book.isbn_13),
+      ...bookList(book.isbn_10), ...bookList(book.isbn)].map(bookISBN).find(Boolean) || '',
+    language: bookLanguage(language),
+    year: bookText(book.publish_date?.[0] && Array.isArray(book.publish_date)
+      ? book.publish_date[0] : book.publish_date).match(/\b\d{4}\b/)?.[0],
+    pages: book.number_of_pages, publisher: book.publishers?.[0] || book.publisher?.[0],
+    genre: bookList(book.subjects || work.subject).join(' '),
+    cover: cover ? 'https://covers.openlibrary.org/b/id/' + cover + '-M.jpg' : '',
+    source: 'Open Library', ...options
+  };
+}
+
+async function libraryLinkedBook(url) {
+  const goodreads = goodreadsBookURL(url.href);
+  if (goodreads) {
+    const id = new URL(goodreads).pathname.match(/^\/book\/show\/(\d+)/)?.[1];
+    const search = new URL('https://openlibrary.org/search.json');
+    search.search = new URLSearchParams({
+      q: 'id_goodreads:' + id, limit: '3',
+      fields: 'key,title,author_name,isbn,editions,editions.key,editions.title,editions.language,editions.isbn,editions.cover_i,editions.publisher,editions.publish_date'
+    });
+    const data = await bookRequest(search);
+    const work = data?.docs?.length === 1 ? data.docs[0] : null;
+    const editions = work?.editions?.docs;
+    if (!work) return null;
+    if (editions?.length !== 1) {
+      return {title: work.title, author: bookList(work.author_name).join(', '),
+        goodreadsUrl: goodreads, source: 'Open Library'};
+    }
+    const matched = editions[0];
+    const edition = /^\/books\/OL\d+M$/.test(matched.key) ?
+      await bookRequest('https://openlibrary.org' + matched.key + '.json') : null;
+    return openLibraryEdition({...matched, ...edition}, {
+      author: bookList(work.author_name).join(', '), subject: work.subject
+    }, {goodreadsUrl: goodreads});
+  }
+  if (['openlibrary.org','www.openlibrary.org'].includes(url.hostname)) {
+    const key = url.pathname.match(/^\/books\/OL\d+M(?=\/|\.json$|$)/)?.[0];
+    if (!key) return null;
+    const edition = await bookRequest('https://openlibrary.org' + key + '.json');
+    if (!edition?.title) return null;
+    const authors = await Promise.all(bookList(edition.authors).slice(0, 5).map(author =>
+      /^\/authors\/OL\d+A$/.test(author.key) ?
+        bookRequest('https://openlibrary.org' + author.key + '.json') : null));
+    return openLibraryEdition(edition, {author: authors.map(author => author?.name).filter(Boolean).join(', ')});
+  }
+  if (url.hostname === 'books.apple.com') {
+    const id = url.pathname.match(/\/id(\d+)\/?$/)?.[1];
+    if (!id) return null;
+    const country = url.pathname.match(/^\/([a-z]{2})\//i)?.[1] || 'us';
+    const response = await bookRequest('https://itunes.apple.com/lookup?' +
+      new URLSearchParams({id, country, entity: 'ebook'}));
+    const book = response?.results?.find(item => String(item.trackId) === id && item.kind === 'ebook');
+    return book && {
+      title: book.trackName, author: book.artistName, format: 'E. knyga',
+      year: bookText(book.releaseDate).match(/^\d{4}/)?.[0], cover: book.artworkUrl100,
+      genre: bookList(book.genres).join(' '), description: book.description?.replace(/<[^>]*>/g, ' '),
+      source: 'Apple Books'
+    };
+  }
+  return null;
+}
+
 function titleFromBookURL(url) {
   if (!url) return '';
   try {
     const parts = decodeURIComponent(url.pathname).split('/').filter(Boolean);
-    return (parts.reverse().find(part => /\p{L}/u.test(part) && !/^(?:dp|book|product|item|show)$/i.test(part)) || '')
+    if (goodreadsBookURL(url.href)) {
+      return (parts[2] || '').replace(/^\d+[.-]?/, '').replace(/[._-]+/g, ' ').trim();
+    }
+    return (parts.reverse().find(part => /\p{L}/u.test(part) &&
+      !/^(?:dp|books?|works|products?|item|show|id\d+|OL\d+[MW])$/i.test(part)) || '')
       .replace(/\.(?:html?|aspx?)$/i, '').replace(/[._-]/g, ' ')
       .replace(/\b(?:e knyga|el knyga|ebook|audioknyga|knyga|\d{3,})\b/gi, ' ').replace(/\s+/g, ' ').trim();
   } catch { return ''; }
@@ -225,13 +296,27 @@ async function importBook(rawURL, query, onStage = () => {}) {
   const inputISBN = bookISBN(query) ||
     (url && (bookISBN(url.searchParams.get('isbn')) || bookISBN(url.pathname)));
   const verified = verifiedEditions[key] || Object.values(verifiedEditions).find(book => book.isbn === inputISBN);
-  const pageBook = verified || (url && readBookPage(await bookRequest(url, 'text'), url));
+  let pageBook = verified;
+  if (!pageBook && url) {
+    const [page, linked] = await Promise.all([
+      bookRequest(url, 'text').then(html => readBookPage(html, url)),
+      libraryLinkedBook(url)
+    ]);
+    pageBook = page || linked;
+    if (page && linked && (!page.isbn || !linked.isbn || page.isbn === linked.isbn)) {
+      const merged = {...page, sources: [page.source]};
+      fillBookGaps(merged, linked, [...editionFields, 'isbn', 'goodreadsUrl']);
+      pageBook = merged;
+    }
+  }
   const isbn = pageBook?.isbn || inputISBN;
   const title = pageBook?.title || query || titleFromBookURL(url);
   if (!isbn && !title) throw Error('Pagal šią nuorodą nepavyko atpažinti knygos. Įrašyk pavadinimą arba ISBN.');
-  const book = {...pageBook, isbn, sources: pageBook?.source ? [pageBook.source] : []};
+  const book = {...pageBook, isbn, sources: pageBook?.sources || (pageBook?.source ? [pageBook.source] : [])};
   onStage(isbn ? 'Tikrinamas leidimas pagal ISBN keliuose kataloguose' : 'Ieškoma knygos keliuose kataloguose');
-  const candidates = await catalogBooks(isbn, [title, pageBook?.author].filter(Boolean).join(' '));
+  const search = [title, pageBook?.author].filter(Boolean).join(' ');
+  let candidates = await catalogBooks(isbn, search);
+  if (isbn && !pageBook?.title && !candidates.length && title) candidates = await catalogBooks('', search);
   const exact = candidates.filter(candidate => isbn && candidate.isbns.includes(isbn));
   exact.filter(candidate => !candidate.workOnly).forEach(candidate => fillBookGaps(book, candidate, editionFields));
   exact.filter(candidate => candidate.workOnly).forEach(candidate => {
@@ -239,7 +324,7 @@ async function importBook(rawURL, query, onStage = () => {}) {
       fillBookGaps(book, candidate, ['author', 'genre', 'description']);
     }
   });
-  if (isbn && !book.title && exact.length) return {options: bookOptions(exact)};
+  if (isbn && !book.title && candidates.length) return {options: bookOptions(exact.length ? exact : candidates)};
 
   if (!isbn) {
     const search = normalizedTitle(title);

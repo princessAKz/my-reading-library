@@ -1,4 +1,4 @@
-const CACHE = 'my-reading-library-v5';
+const CACHE = 'my-reading-library-v6';
 const CORE = ['./', './index.html', './book-import.js', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', event => {
