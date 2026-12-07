@@ -307,7 +307,7 @@ function lookupServiceRequest(route, params, timeout) {
   endpoint.search = new URLSearchParams(params);
   const access = lookupAccess();
   if (access) endpoint.searchParams.set('mode', 'extended');
-  return bookRequest(endpoint, 'json', access ? timeout : 17000, access ? {'x-library-access':access} : undefined);
+  return bookRequest(endpoint, 'json', access ? timeout : 17000, access ? {Authorization:'Bearer ' + access} : undefined);
 }
 
 async function readThroughLookupService(url) {
