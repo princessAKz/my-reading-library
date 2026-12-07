@@ -71,11 +71,15 @@ function bookLanguage(value) {
 }
 
 async function bookRequest(url, type = 'json') {
+  const request = new AbortController();
+  const timer = setTimeout(() => request.abort(), 9000);
   try {
-    const response = await fetch(url, {credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(6000)});
+    const response = await fetch(url, {credentials: 'omit', referrerPolicy: 'no-referrer', signal: request.signal});
     return response.ok ? await response[type]() : null;
   } catch {
     return null;
+  } finally {
+    clearTimeout(timer);
   }
 }
 
@@ -88,8 +92,9 @@ function structuredBooks(value) {
 
 function goodreadsBookURL(value) {
   const url = bookURL(value);
-  return url && ['goodreads.com', 'www.goodreads.com'].includes(url.hostname) &&
-    /^\/book\/show\/\d+/.test(url.pathname) ? 'https://www.goodreads.com' + url.pathname : '';
+  return url && ['goodreads.com', 'www.goodreads.com', 'm.goodreads.com'].includes(url.hostname) &&
+    /^\/(?:[a-z]{2}\/)?book\/show\/\d+/i.test(url.pathname)
+    ? 'https://www.goodreads.com' + url.pathname.replace(/^\/[a-z]{2}(?=\/book\/show)/i, '') : '';
 }
 
 function goodreadsRating(value, url) {
@@ -219,7 +224,7 @@ function titleFromBookURL(url) {
   try {
     const parts = decodeURIComponent(url.pathname).split('/').filter(Boolean);
     if (goodreadsBookURL(url.href)) {
-      return (parts[2] || '').replace(/^\d+[.-]?/, '').replace(/[._-]+/g, ' ').trim();
+      return (new URL(goodreadsBookURL(url.href)).pathname.split('/')[3] || '').replace(/^\d+[.-]?/, '').replace(/[._-]+/g, ' ').trim();
     }
     return (parts.reverse().find(part => /\p{L}/u.test(part) &&
       !/^(?:dp|books?|works|products?|item|show|id\d+|OL\d+[MW])$/i.test(part)) || '')

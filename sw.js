@@ -1,5 +1,5 @@
-const CACHE = 'my-reading-library-v6';
-const CORE = ['./', './index.html', './book-import.js', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
+const CACHE = 'my-reading-library-v7';
+const CORE = ['./', './index.html', './book-import.js?v=7', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE.map(path =>
