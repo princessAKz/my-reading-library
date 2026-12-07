@@ -72,11 +72,11 @@ function bookLanguage(value) {
     fr:'Français', fre:'Français', es:'Español', spa:'Español'}[code] || bookText(value);
 }
 
-async function bookRequest(url, type = 'json', timeout = 9000) {
+async function bookRequest(url, type = 'json', timeout = 9000, headers) {
   const request = new AbortController();
   const timer = setTimeout(() => request.abort(), timeout);
   try {
-    const response = await fetch(url, {credentials: 'omit', referrerPolicy: 'no-referrer', signal: request.signal});
+    const response = await fetch(url, {credentials: 'omit', referrerPolicy: 'no-referrer', signal: request.signal, headers});
     return response.ok ? await response[type]() : null;
   } catch {
     return null;
@@ -296,11 +296,23 @@ function fillBookGaps(book, candidate, fields) {
   if (added && candidate.source && !book.sources.includes(candidate.source)) book.sources.push(candidate.source);
 }
 
+const lookupAccessKey = 'myReadingLibrary.lookupAccess';
+
+function lookupAccess() {
+  try { return localStorage.getItem(lookupAccessKey) || ''; } catch { return ''; }
+}
+
+function lookupServiceRequest(route, params, timeout) {
+  const endpoint = new URL(route, lookupServiceOrigin);
+  endpoint.search = new URLSearchParams(params);
+  const access = lookupAccess();
+  if (access) endpoint.searchParams.set('mode', 'extended');
+  return bookRequest(endpoint, 'json', access ? timeout : 17000, access ? {'x-library-access':access} : undefined);
+}
+
 async function readThroughLookupService(url) {
   if (url.protocol !== 'https:' || ['openlibrary.org', 'www.openlibrary.org', 'books.apple.com'].includes(url.hostname)) return null;
-  const endpoint = new URL('/book', lookupServiceOrigin);
-  endpoint.searchParams.set('url', url.href);
-  const data = await bookRequest(endpoint, 'json', 17000);
+  const data = await lookupServiceRequest('/book', {url:url.href}, 44000);
   const normalize = item => ({
     ...item, language: bookLanguage(item.language),
     sources: [item.source].filter(Boolean)
@@ -318,7 +330,7 @@ async function importBook(rawURL, query, onStage = () => {}) {
   const inputISBN = bookISBN(query) ||
     (url && (bookISBN(url.searchParams.get('isbn')) || bookISBN(url.pathname)));
   const verified = verifiedEditions[key] || Object.values(verifiedEditions).find(book => book.isbn === inputISBN);
-  let pageBook = verified;
+  let pageBook = lookupAccess() ? null : verified;
   let alternatives = [];
   if (!pageBook && url) {
     onStage('Nuskaitomas puslapis ir tikrinami knygynų šaltiniai');
@@ -327,7 +339,7 @@ async function importBook(rawURL, query, onStage = () => {}) {
       libraryLinkedBook(url),
       readThroughLookupService(url)
     ]);
-    pageBook = remote?.book || page || linked;
+    pageBook = remote?.book || page || linked || verified;
     alternatives = remote?.alternatives || [];
     if (pageBook) {
       const merged = {...pageBook, sources: pageBook.sources || [pageBook.source].filter(Boolean)};
@@ -419,6 +431,17 @@ function bookOptions(candidates) {
 }
 
 async function attachGoodreads(book, rawURL, onStage = () => {}) {
+  if (!book.goodreads && book.title && book.author && lookupAccess()) {
+    onStage('Ieškoma kūrinio „Goodreads“ reitingo');
+    const result = await lookupServiceRequest('/rating',{
+      title:book.title, author:book.author, isbn:book.isbn || '',
+      originalTitle:book.originalTitle || '', goodreadsUrl:book.goodreadsUrl || ''
+    }, 29000);
+    if (result?.goodreads) {
+      book.goodreads = result.goodreads;
+      book.originalTitle ||= result.originalTitle;
+    }
+  }
   const workTitle = book.originalTitle || book.title;
   const workKey = normalizedTitle(workTitle) + '|' + normalizedTitle(book.author);
   const knownRating = verifiedGoodreads[workKey];
